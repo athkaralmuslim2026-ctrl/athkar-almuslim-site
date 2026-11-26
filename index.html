@@ -525,6 +525,29 @@ body:not(.playing) .syncpill{display:none}
 #ayBody .qa{font-size:calc(var(--qsize)*.9)}
 #ayBody .qt{color:var(--ink)}
 .ayhead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.shp{max-width:720px}.shhd{display:flex;flex-direction:column;min-width:0}.shhd small{color:var(--muted);font-size:.82rem}
+.shgrid{display:flex;flex-direction:column;gap:12px;overflow-y:auto;min-height:0;margin-inline:-4px;padding:2px 4px}
+.shprev{position:relative;border-radius:16px;background:var(--surface-2);display:grid;place-items:center;padding:12px;min-height:160px}
+.shprev canvas{display:block;max-width:100%;height:auto;max-height:36vh;width:auto;border-radius:10px;box-shadow:0 10px 28px rgba(0,0,0,.28)}
+.shprev[data-sz="story"] canvas{max-height:40vh}
+.shtxt{width:100%;max-height:34vh;overflow-y:auto;white-space:pre-wrap;font-size:.95rem;line-height:1.9;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-align:start;user-select:text}
+.shbusy{position:absolute;inset:0;display:grid;place-items:center;background:color-mix(in srgb,var(--surface-2) 55%,transparent);border-radius:16px}
+.shbusy span{width:30px;height:30px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--acc);animation:shspin .8s linear infinite}
+@keyframes shspin{to{transform:rotate(360deg)}}
+.shside{display:flex;flex-direction:column;gap:12px;min-width:0}.shgrid>*,.shside>*{flex-shrink:0}
+.shopts{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.shrow{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;padding:8px 14px}.shrow+.shrow{border-top:1px solid var(--line)}
+.shrow[hidden]{display:none}.shl{display:flex;flex-direction:column;min-width:0}.shl b{font-size:.95rem}.shl small{font-size:.76rem;color:var(--muted)}
+.switch:disabled{opacity:.4;cursor:not-allowed}
+.shlbl{font-size:.8rem;font-weight:700;color:var(--muted);margin:2px 2px 6px}
+.swts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.swt{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 4px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:inherit;font:inherit;font-size:.8rem;font-weight:600;cursor:pointer;min-height:44px}
+.swd{width:100%;max-width:84px;height:40px;border-radius:9px;position:relative;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.swd::after{content:"";position:absolute;inset:5px;border:1.5px solid var(--g);border-radius:6px;opacity:.9}
+.swt[aria-checked="true"]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc-soft);color:var(--acc)}
+.shnote{margin:0;font-size:.78rem;color:var(--muted)}
+.shacts .btn .ico{width:20px;height:20px}
+@media (min-width:760px){.shgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}.shprev canvas{max-height:58vh}.shprev[data-sz="story"] canvas{max-height:60vh}}
 .acts2{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;border-top:1px solid var(--line);padding-top:10px}
 .acts2 button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:58px;border:0;border-radius:12px;background:transparent;cursor:pointer;font-size:.78rem;font-weight:600;color:var(--ink);padding:4px 2px;min-width:0}
 .acts2 button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -904,6 +927,23 @@ body[data-view="qread"] .nav{display:none}
 <div class="sheet" id="ayahSheet" hidden><div class="panel" role="dialog" aria-modal="true" aria-labelledby="ayH">
  <div class="ayhead"><h2 id="ayH"></h2><button class="sq" id="ayClose"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div id="ayBody"></div>
  <div class="acts2"><button id="ayFrom"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg><span></span></button><button id="ayBm" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8Z"/></svg><span></span></button><button id="ayLast"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M7 3.5h10v17l-5-3.5-5 3.5Z"/></svg><span></span></button><button id="ayCopy"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg><span></span></button><button id="ayShare"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M8 8l4-4 4 4M5 13v6a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6"/></svg><span></span></button></div>
+</div></div>
+<div class="sheet" id="shSheet" hidden><div class="panel shp" role="dialog" aria-modal="true" aria-labelledby="shH">
+ <div class="ayhead"><div class="shhd"><h2 id="shH"></h2><small id="shSub"></small></div><button class="sq" id="shClose"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+ <div class="seg" id="shMode" role="group" style="--n:2"></div>
+ <div class="shgrid">
+  <div class="shprev isimg" id="shPrev"><canvas id="shCv" role="img" aria-label="preview"></canvas><div class="shtxt" id="shTxt" dir="auto" hidden></div><div class="shbusy" id="shBusy" hidden><span></span></div></div>
+  <div class="shside">
+   <div class="shopts">
+    <div class="shrow"><span class="shl"><b id="shTafL"></b><small id="shTafS"></small></span><button class="switch" role="switch" id="shTaf" aria-labelledby="shTafL"></button></div>
+    <div class="shrow" id="shTrRow"><span class="shl"><b id="shTrL"></b><small id="shTrS"></small></span><button class="switch" role="switch" id="shTr" aria-labelledby="shTrL"></button></div>
+   </div>
+   <div id="shImgOpts"><div class="shlbl" id="shStyleL"></div><div class="swts" id="shThemes" role="radiogroup" aria-labelledby="shStyleL"></div>
+    <div class="shlbl" id="shSizeL"></div><div class="seg" id="shSize" role="group" style="--n:2"></div></div>
+   <p class="shnote" id="shNote" hidden></p>
+  </div>
+ </div>
+ <div class="sfoot shacts"><button class="btn ghost" id="shAlt"></button><button class="btn" id="shGo"></button></div>
 </div></div>
 <div class="sheet" id="qSetSheet" hidden><div class="panel" role="dialog" aria-modal="true" aria-labelledby="qsH">
  <h2 id="qsH"></h2><div class="seg" id="qsMode" role="group"></div>
