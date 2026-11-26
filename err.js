@@ -1,0 +1,1 @@
+window.addEventListener('error',function(e){try{var d=document.getElementById('errbar');if(!d){d=document.createElement('div');d.id='errbar';d.setAttribute('role','alert');document.body.appendChild(d)}d.textContent='حدث خطأ في التحميل — جرّب تحديث الصفحة / Loading error — please refresh. ('+(e.message||'')+')'}catch(_){}});
