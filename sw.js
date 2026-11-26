@@ -1,7 +1,7 @@
 /* أذكار المسلم — offline support.
    App shell: network first (always fresh), cache fallback. Quran data + fonts: cache first (they never change for a version).
    Only successful, same-origin, basic responses are cached. */
-const CACHE='athkar-v3.12';
+const CACHE='athkar-v3.13';
 const CORE=['./','index.html','app.js','err.js','fonts.css','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png','quran/ar.json'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
