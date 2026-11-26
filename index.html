@@ -513,7 +513,15 @@ body[data-view="reader"] .player{display:none}
  body.playing .view{padding-bottom:140px}
 }
 /* ---------- follow-along ---------- */
-.qay.live{background:var(--live);color:var(--ink);box-shadow:0 0 0 3px var(--live);border-radius:8px;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-color .25s}
+.qay.live{background:color-mix(in srgb,var(--acc) 15%,transparent);color:var(--ink);border-radius:.32em;box-shadow:0 0 0 .12em color-mix(in srgb,var(--acc) 15%,transparent),inset 0 -.08em 0 color-mix(in srgb,var(--acc) 70%,transparent);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.qay.live .qno{animation:qlivep 1.8s ease-in-out infinite;transform:scale(1.12)}
+@keyframes qlivep{0%,100%{filter:drop-shadow(0 0 0 transparent)}50%{filter:drop-shadow(0 0 .35em color-mix(in srgb,var(--acc) 80%,transparent))}}
+#qBody .qay,#qBody .ayc,#qBody .basm{transition:opacity .45s ease,background-color .35s ease,box-shadow .35s ease,color .35s ease}
+#qBody.qfocus .qay:not(.live),#qBody.qfocus .basm:not(.live){opacity:.55}
+#qBody.qfocus .ayc:not(.live){opacity:.6}
+#qBody.qfocus .qay:not(.live):hover,#qBody.qfocus .ayc:not(.live):hover{opacity:1}
+.ayc.live{border-inline-start:4px solid var(--acc)}
+@media (prefers-reduced-motion:reduce){.qay.live .qno{animation:none}#qBody .qay,#qBody .ayc,#qBody .basm{transition:none}}
 .ayc.live{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft);background:linear-gradient(180deg,var(--acc-soft),var(--surface) 60%)}
 .ayc.live .ayh::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--acc);animation:duep 1.4s ease-in-out infinite}
 .basm.live{color:var(--acc)}
