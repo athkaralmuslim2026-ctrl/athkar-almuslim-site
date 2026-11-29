@@ -939,6 +939,27 @@ body.lite .nav,body.lite .player{background:var(--surface)}body.lite .qbar{backg
 @media (forced-colors:active){.nav,.player,.card,.panel{border:1px solid CanvasText}}
 .card.apc{background:radial-gradient(120% 100% at 88% 0%,#1F6B5E 0%,#0E3B34 58%,#0A2420 100%);border:0;border-radius:var(--r-l);box-shadow:inset 0 0 0 1px rgba(243,212,147,.22),0 20px 40px -20px rgba(14,59,52,.55)}
 .card.qcont{background:linear-gradient(135deg,var(--acc-soft),var(--matte) 70%)}.card.rmhome{background:linear-gradient(135deg,color-mix(in srgb,var(--champ) 12%,var(--surface)),var(--matte) 70%)}.card.zdcard{background:linear-gradient(160deg,color-mix(in srgb,var(--champ) 10%,var(--surface)),var(--matte) 55%)}
+
+/* ================= Android TV / Google TV (html.tv) — 10-foot layout ================= */
+html.tv,html.tv *{cursor:none}
+html.tv ::-webkit-scrollbar{display:none}
+html.tv .nav{top:27px;bottom:27px;inset-inline-start:36px;width:244px;border-radius:28px;border:1px solid var(--glass-b);box-shadow:inset 0 1px 0 var(--glass-hi),var(--shadow)}
+html.tv .app{margin-inline-start:296px;padding-inline:20px 52px}
+html.tv .view{padding-block:30px 40px}
+html.tv .nnext{flex-shrink:0}html.tv .nbrand small{display:none}html.tv .nav{padding:20px 14px 16px}html.tv .nav .nb{min-height:44px}
+html.tv[dir="rtl"] .player{right:320px;left:52px;bottom:27px}
+html.tv[dir="ltr"] .player{left:320px;right:52px;bottom:27px}
+html.tv #qBtn,html.tv #qHint,html.tv #qArrow,html.tv #share,html.tv #ayShare,html.tv #locGps,html.tv #apCard,html.tv .kbd{display:none!important}
+/* focus is the cursor on a TV: unmistakable, calm, champagne */
+html.tv :focus{outline:3px solid var(--champ)!important;outline-offset:3px}
+html.tv .nav .nb:focus{outline-offset:-3px}
+html.tv .card:focus,html.tv .tile:focus,html.tv .chap:focus,html.tv .hit:focus,html.tv .now:focus,html.tv .libc:focus,html.tv .srow:focus,html.tv .qcont:focus,html.tv .btn:focus,html.tv .chip:focus,html.tv .pchip:focus{outline:none!important;box-shadow:0 0 0 3px var(--champ),0 18px 36px -18px rgba(0,0,0,.55);transform:scale(1.02);position:relative;z-index:2}
+html.tv .card,html.tv .tile,html.tv .chap,html.tv .hit,html.tv .btn,html.tv .chip{transition:transform .18s ease,box-shadow .18s ease}
+html.tv #counter:focus{outline:none!important}
+html.tv #counter:focus .cnt b{color:var(--champ)}
+html.tv #bead:focus{outline:none!important;box-shadow:0 0 0 3px var(--champ),var(--shadow)}
+html.tv #qBody [data-a]:focus,html.tv #qBody [data-k]:focus{outline:none!important;background:color-mix(in srgb,var(--champ) 24%,transparent);border-radius:.3em;box-shadow:0 0 0 .12em color-mix(in srgb,var(--champ) 60%,transparent)}
+@media (prefers-reduced-motion:reduce){html.tv :focus{transform:none!important}}
 </style>
 </head>
 <body>
