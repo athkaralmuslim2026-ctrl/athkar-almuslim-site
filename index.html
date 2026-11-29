@@ -162,7 +162,7 @@ button,select,input{font-family:inherit;color:inherit;font-size:inherit}
 .ay{display:inline-block;width:.42em;height:.42em;border-radius:50%;border:1.5px solid var(--gold);margin:0 .35em;vertical-align:middle;opacity:.85}
 .sep{display:block;height:0;border-top:1px dashed var(--line);margin:.6em auto;width:40%}
 .how{font-size:.86rem;color:var(--acc);background:var(--acc-soft);padding:6px 12px;border-radius:10px;max-width:42ch;line-height:1.6}
-.toggles{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.toggles{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;padding:8px 16px 2px;flex:none}.toggles:empty{display:none}
 .tg{height:36px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:.84rem;font-weight:600;cursor:pointer}
 .tg[aria-pressed="true"]{border-color:var(--acc);background:var(--acc-soft);color:var(--acc);font-weight:700}
 .mean{margin:0;font-family:var(--mean);font-size:1rem;line-height:1.75;color:var(--muted);max-width:40ch}
@@ -220,7 +220,7 @@ button,select,input{font-family:inherit;color:inherit;font-size:inherit}
 /* ---------- prayer ---------- */
 .pnext{background:var(--band);color:#fff;border-radius:20px;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
 .pnext b{display:block;font-family:var(--display);font-size:2rem;line-height:1.2}
-.pnext span{font-size:.92rem;opacity:.95}
+.pnext span{font-size:.92rem;opacity:.95}.pnext b .pt{font-size:inherit;opacity:1;margin-inline-start:.4em;font-variant-numeric:tabular-nums}
 .ptable{overflow:hidden}
 .prow{display:grid;grid-template-columns:minmax(0,1fr) auto 52px;align-items:center;padding:0 8px 0 16px;min-height:52px;border-bottom:1px solid var(--line);font-size:1rem;font-variant-numeric:tabular-nums}
 .prow:last-child{border-bottom:0}
@@ -350,7 +350,7 @@ h2.sec{margin:6px 2px 0;font-size:inherit}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .stg{color:#8CC8F5}}
 .stwk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
 .std{display:flex;flex-direction:column;align-items:center;gap:4px}
-.std i{width:100%;max-width:38px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:.8rem;font-weight:800;background:var(--surface-2);color:transparent;border:2px solid transparent}
+.std i{width:100%;max-width:34px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:.8rem;font-weight:800;background:var(--surface-2);color:transparent;border:2px solid transparent}
 .std.on i{background:var(--acc);color:var(--surface)}.std.fz i{background:color-mix(in srgb,#5AA9E6 16%,transparent);color:#2B7BB9;font-size:.9rem}
 .std.td i{border-color:var(--acc)}.std.td:not(.on) i{background:transparent;border-style:dashed}
 .std small{font-size:.7rem;color:var(--muted);font-weight:600}.std.td small{color:var(--acc)}
@@ -364,7 +364,7 @@ h2.sec{margin:6px 2px 0;font-size:inherit}
 .zdcard{padding:16px;display:flex;flex-direction:column;gap:12px;background:linear-gradient(160deg,color-mix(in srgb,var(--gold) 7%,var(--surface)),var(--surface) 55%)}
 .zdhd{display:flex;align-items:center;gap:10px}.zdhd b{font-family:var(--title);font-size:1.1rem}.zdhd small{margin-inline-start:auto;color:var(--muted);font-size:.8rem}
 .zdic{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--gold) 15%,transparent);color:var(--gold-ink)}.zdic svg{width:19px;height:19px}
-.zdseg button{height:38px;font-size:.88rem}
+.zdseg button{height:38px;font-size:.88rem}.zdseg [aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .zdbody{display:flex;flex-direction:column;gap:8px;min-height:120px}
 .zdtopic{align-self:flex-start;font-size:.75rem;font-weight:700;color:var(--gold-ink);background:color-mix(in srgb,var(--gold) 14%,transparent);padding:3px 10px;border-radius:999px}
 .zdar{margin:0;font-family:"Amiri",var(--qfont),serif;font-size:1.25rem;line-height:2;text-align:center;color:var(--ink)}
@@ -379,7 +379,7 @@ h2.sec{margin:6px 2px 0;font-size:inherit}
 .evlist{display:flex;flex-direction:column}
 .evrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px 4px;border:0;border-top:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:start;cursor:pointer}
 .evrow:first-child{border-top:0}
-.evdt{width:48px;height:52px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--surface-2);line-height:1.1}
+.evdt{width:54px;height:54px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--surface-2);line-height:1.1}
 .evdt b{font-size:1.15rem;font-variant-numeric:tabular-nums}.evdt small{font-size:.62rem;color:var(--muted);text-align:center;max-width:46px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .evtx{display:flex;flex-direction:column;min-width:0}.evtx b{font-size:.95rem}.evtx small{font-size:.76rem;color:var(--muted)}
 .evin{font-size:.76rem;font-weight:700;color:var(--muted);white-space:nowrap}
@@ -400,7 +400,7 @@ h2.sec{margin:6px 2px 0;font-size:inherit}
 .calday.sel{background:var(--acc);border-color:var(--acc)}.calday.sel b,.calday.sel small{color:var(--surface)}.calday.sel::after{background:var(--surface)}
 .calsel{padding:14px 16px;display:flex;flex-direction:column;gap:6px}.calsel>b{font-size:1.05rem}.calsel>small{color:var(--muted)}
 .calsec{margin:6px 0 0}
-.callist{padding:4px 14px}
+.callist{padding:4px 14px}.calnone{margin:12px 0}
 .calev{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}.calev:first-child{border-top:0}
 .evitem{display:flex;flex-direction:column;gap:3px;min-width:0}.evitem b{font-size:.95rem}.evitem p{margin:0;font-size:.86rem;line-height:1.7;color:var(--ink);opacity:.9}.evitem small{font-size:.74rem;color:var(--muted)}
 @media (max-width:380px){.calday small{display:none}.calgrid{gap:4px}}
@@ -418,6 +418,9 @@ h2.sec{margin:6px 2px 0;font-size:inherit}
 @media (max-height:520px) and (min-width:1024px){.nav{padding:12px 12px}.nav .nnext{display:none}.nav .nbrand small{display:none}}
 /* keep reading lines and cards comfortable on very wide windows */
 @media (min-width:1400px){.calbody,.mpwrap{margin-inline:auto}}
+.sheet .panel::before{content:"";display:block;width:40px;height:4px;border-radius:2px;background:var(--line);margin:-6px auto 2px;flex:none}
+@media (min-width:760px){.sheet .panel::before{display:none}}
+.sheet .panel.drag{transition:none}
 .rmsum{margin:0 16px 6px;display:inline-flex;align-self:flex-start;font-size:.78rem;font-weight:700;color:var(--acc);background:var(--acc-soft);border-radius:999px;padding:4px 10px}.rmsum.off{color:var(--muted);background:var(--surface-2)}
 #natRemCard{display:flex;flex-direction:column}#natRemCard[hidden]{display:none}
 .rmrec{margin:4px 16px 12px;display:flex;align-items:center;gap:12px;text-align:start;padding:12px 14px;border-radius:14px;border:1px dashed var(--acc);background:linear-gradient(135deg,var(--acc-soft),transparent);color:inherit;font:inherit;cursor:pointer}
@@ -483,7 +486,7 @@ h2.sec{margin:6px 2px 0;font-size:inherit}
 .prow1{display:flex;align-items:center;gap:6px}
 .pbtn{width:46px;height:46px;border-radius:50%;border:0;background:var(--acc);color:#fff;display:grid;place-items:center;cursor:pointer;flex-shrink:0}.pbtn .ico{width:22px;height:22px}
 .pinfo{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;padding:2px 0}
-.pttl{display:flex;flex-direction:column;align-items:flex-start;max-width:100%;min-width:0;background:none;border:0;color:inherit;font:inherit;cursor:pointer;text-align:start;padding:1px 4px;border-radius:8px}
+.pttl{min-height:32px;justify-content:center;display:flex;flex-direction:column;align-items:flex-start;max-width:100%;min-width:0;background:none;border:0;color:inherit;font:inherit;cursor:pointer;text-align:start;padding:1px 4px;border-radius:8px}
 .pttl b{font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.pttl span{font-size:.76rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .pttl .psub{display:flex;align-items:center;gap:5px;max-width:100%;min-width:0}
 .pttl .psub span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -738,7 +741,7 @@ body[data-view="qread"] .nav{display:none}
  #library .grp .gh{grid-column:1/-1}
  #libList,#favList{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px!important}
  #libList>.grp,#libList>.sec,#libList>.empty,#favList>.empty{grid-column:1/-1}
- #prayer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 24px;align-content:start}
+ #prayer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 24px;align-content:start;align-items:start}
  #prayer>.full{grid-column:1/-1}
  #more:not([hidden]){display:block;column-count:2;column-gap:24px}
  #more>*{break-inside:avoid;margin-bottom:18px}
@@ -1018,14 +1021,14 @@ body[data-view="qread"] .nav{display:none}
     <button class="act" id="copy"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg></button>
     <button class="act" id="star" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8Z"/></svg></button>
    </div></div>
-   <div class="dtext" id="dtext">
+   <div class="dtext" id="dtext" tabindex="0" role="region" aria-labelledby="rTitle">
     <div class="how" id="how" hidden></div>
     <p class="ar" id="arText" lang="ar" dir="rtl"></p>
-    <div class="toggles" id="toggles"></div>
     <p class="tl" id="tlText" lang="ar-Latn" dir="ltr" hidden></p>
     <p class="mean" id="meanText" hidden></p>
     <div class="fadl" id="fadl" hidden></div>
    </div>
+   <div class="toggles" id="toggles"></div>
    <div class="counter" id="counter" role="button" tabindex="0">
     <span class="times" id="times"></span>
     <svg class="beads" id="beads" viewBox="0 0 300 70" aria-hidden="true"></svg>
