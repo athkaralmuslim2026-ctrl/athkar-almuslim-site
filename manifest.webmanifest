@@ -1,15 +1,14 @@
 {
   "name": "أذكار المسلم",
   "short_name": "أذكار المسلم",
-  "description": "القرآن الكريم مع التفسير، أذكار الصباح والمساء والنوم، حصن المسلم، مواقيت الصلاة والقبلة",
+  "description": "القرآن الكريم مع التفسير، وأذكار الصباح والمساء والنوم، و«حصن المسلم»، ومواقيت الصلاة والقبلة",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#F3F5F4",
-  "theme_color": "#10282C",
+  "background_color": "#F5F1E8",
+  "theme_color": "#0E3B34",
   "categories": ["lifestyle","education"],
   "icons": [
     {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
