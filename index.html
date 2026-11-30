@@ -940,6 +940,12 @@ body.lite .nav,body.lite .player{background:var(--surface)}body.lite .qbar{backg
 .card.apc{background:radial-gradient(120% 100% at 88% 0%,#1F6B5E 0%,#0E3B34 58%,#0A2420 100%);border:0;border-radius:var(--r-l);box-shadow:inset 0 0 0 1px rgba(243,212,147,.22),0 20px 40px -20px rgba(14,59,52,.55)}
 .card.qcont{background:linear-gradient(135deg,var(--acc-soft),var(--matte) 70%)}.card.rmhome{background:linear-gradient(135deg,color-mix(in srgb,var(--champ) 12%,var(--surface)),var(--matte) 70%)}.card.zdcard{background:linear-gradient(160deg,color-mix(in srgb,var(--champ) 10%,var(--surface)),var(--matte) 55%)}
 
+.shrange{display:flex;flex-direction:column;gap:8px;margin:10px 0 12px}
+.shsteps{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:8px 12px;border-radius:16px;background:color-mix(in srgb,var(--surface-2) 55%,transparent);border:1px solid var(--matte-b)}
+.shst{display:flex;align-items:center;gap:8px;min-width:0}.shst>span{font-size:.84rem;color:var(--muted);font-weight:600;white-space:nowrap}
+.shst .stepper button{width:38px;height:38px}.shst output{min-width:3ch;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.shst .stepper button:disabled{opacity:.35;cursor:default}
+.shcap{flex-basis:100%;color:var(--muted);font-size:.8rem;line-height:1.5}
 /* ================= Android TV / Google TV (html.tv) — 10-foot layout ================= */
 html.tv,html.tv *{cursor:none}
 html.tv ::-webkit-scrollbar{display:none}
@@ -1241,6 +1247,14 @@ html.tv #qBody [data-a]:focus,html.tv #qBody [data-k]:focus{outline:none!importa
 <div class="sheet" id="shSheet" hidden><div class="panel shp" role="dialog" aria-modal="true" aria-labelledby="shH">
  <div class="ayhead"><div class="shhd"><h2 id="shH"></h2><small id="shSub"></small></div><button class="sq" id="shClose"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
  <div class="seg" id="shMode" role="group" style="--n:2"></div>
+ <div class="shrange">
+    <div class="seg" id="shCount" role="group" style="--n:2"></div>
+    <div class="shsteps" id="shSteps" hidden>
+     <div class="shst"><span id="shFromL"></span><div class="stepper"><button id="shA1m" aria-label="−">−</button><output id="shA1" aria-live="polite"></output><button id="shA1p" aria-label="+">+</button></div></div>
+     <div class="shst"><span id="shToL"></span><div class="stepper"><button id="shA2m" aria-label="−">−</button><output id="shA2" aria-live="polite"></output><button id="shA2p" aria-label="+">+</button></div></div>
+     <small class="shcap" id="shCapN"></small>
+    </div>
+   </div>
  <div class="shgrid">
   <div class="shprev isimg" id="shPrev"><canvas id="shCv" role="img" aria-label="preview"></canvas><div class="shtxt" id="shTxt" dir="auto" hidden></div><div class="shbusy" id="shBusy" hidden><span></span></div></div>
   <div class="shside">
