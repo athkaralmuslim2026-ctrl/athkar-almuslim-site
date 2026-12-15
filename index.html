@@ -157,6 +157,8 @@ button,select,input{font-family:inherit;color:inherit;font-size:inherit}
 .chead{display:flex;justify-content:space-between;align-items:center;padding:10px 10px 0 14px;gap:8px}
 .kind{font-size:.8rem;font-weight:700;color:var(--gold-ink);background:var(--gold-soft);padding:4px 12px;border-radius:99px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .acts{display:flex;gap:2px;flex-shrink:0}
+.act#aud[aria-pressed=true]{color:var(--tile,var(--acc));background:var(--tile-soft,transparent)}
+.audsrc{display:block;margin-top:10px;font-size:.72rem;color:var(--muted);text-align:center}
 .act{width:44px;height:44px;border:0;border-radius:12px;background:transparent;color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center}
 .act .ico{width:20px;height:20px}
 .act[aria-pressed="true"]{color:var(--gold)}
@@ -550,6 +552,20 @@ body[data-view="reader"] .player{display:none}
 .ayc.live .ayh::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--acc);animation:duep 1.4s ease-in-out infinite}
 .basm.live{color:var(--acc)}
 @media (prefers-reduced-motion:reduce){.ayc.live .ayh::after{animation:none}}
+/* memorisation mode: verses blurred until tapped; the first word stays as a cue */
+#qBody.hifz .qay:not(.rev) .hz,#qBody.hifz .ayc:not(.rev) .qa .hz{filter:blur(.32em);opacity:.5;user-select:none;-webkit-user-select:none}
+#qBody.hifz .ayc:not(.rev) .qt{filter:blur(5px);opacity:.45;user-select:none}
+#qBody.hifz .qay:not(.rev),#qBody.hifz .ayc:not(.rev){cursor:pointer}
+#qBody.hifz .qay.rev .hz,#qBody.hifz .ayc.rev .qa .hz{animation:hzin .35s ease}
+@keyframes hzin{from{filter:blur(.3em);opacity:.5}to{filter:none;opacity:1}}
+#qHifz[aria-pressed=true]{background:var(--btn);color:var(--on-btn)}
+.hifzbar{position:fixed;z-index:31;left:50%;transform:translateX(-50%);width:max-content;box-sizing:border-box;bottom:calc(84px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:6px;padding:6px;border-radius:999px;background:var(--surface);box-shadow:0 8px 28px rgba(0,0,0,.22);border:1px solid var(--line);max-width:calc(100vw - 24px)}
+body.playing .hifzbar{bottom:calc(156px + env(safe-area-inset-bottom,0px))}
+.hifzbar span{font-size:.8rem;color:var(--muted);padding:0 8px;white-space:nowrap}
+.hifzbar button{min-height:40px;padding:4px 12px;border-radius:999px;border:0;background:transparent;color:var(--ink);font:inherit;font-weight:600;font-size:.84rem;line-height:1.15;cursor:pointer;min-width:0;flex:0 1 auto}
+.hifzbar button.pri{background:var(--btn);color:var(--on-btn)}.hifzbar button:disabled{opacity:.4}
+.hifzbar button.x{width:40px;flex:none;padding:0;font-size:1.1rem;color:var(--muted)}
+@media (min-width:1024px){.hifzbar{bottom:24px}}
 .syncpill{position:fixed;z-index:31;left:50%;transform:translateX(-50%);bottom:calc(150px + env(safe-area-inset-bottom,0px));display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font:inherit;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.25);cursor:pointer;white-space:nowrap}
 .syncpill .ico{width:18px;height:18px}
 body:not(.playing) .syncpill{display:none}
@@ -998,6 +1014,32 @@ html[lang=ar] .asmmean{font-weight:600;font-size:1rem;color:var(--muted)}
 .asmvt{color:var(--muted);font-size:.92rem;margin-top:6px!important}.asmvt:empty{display:none}
 .asmref{margin-top:8px;background:none;border:0;padding:4px 0;color:var(--acc);font:inherit;font-weight:600;font-size:.88rem;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .asmnav{display:flex;align-items:center;gap:10px;margin-top:6px}.asmnav .btn{flex:1}.asmnav .sq:disabled{opacity:.35}
+.yrhero{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 14px;margin-bottom:12px;background:linear-gradient(150deg,color-mix(in srgb,var(--acc) 18%,var(--surface)),var(--surface))}
+.yrhero>div{flex:1;text-align:center;display:flex;flex-direction:column;gap:2px}.yrhero span{color:var(--muted);font-size:.85rem}.yrhero b{font-family:var(--title);font-size:2.3rem;color:var(--acc);line-height:1.15}
+.yrnav:disabled{opacity:.3}
+.yrgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.yrs{padding:14px;display:flex;flex-direction:column;gap:4px;min-width:0}.yrs b{font-size:1.55rem;font-family:var(--title);line-height:1.2;color:var(--ink)}.yrs span{font-size:.82rem;color:var(--muted);line-height:1.4}
+.yrs.wide{grid-column:1/-1}
+.yrmapc{padding:14px;overflow-x:auto}
+.yrmap{display:grid;grid-template-columns:auto repeat(31,minmax(7px,1fr));gap:3px;align-items:center;min-width:280px;font-size:.66rem;color:var(--muted)}
+.yrmap i{display:block;aspect-ratio:1;border-radius:2px;background:color-mix(in srgb,var(--line) 70%,transparent)}
+.yrmap i.l1{background:color-mix(in srgb,var(--acc) 30%,var(--surface))}.yrmap i.l2{background:color-mix(in srgb,var(--acc) 55%,var(--surface))}.yrmap i.l3{background:color-mix(in srgb,var(--acc) 80%,var(--surface))}.yrmap i.l4{background:var(--acc)}
+.yrmap i.x{visibility:hidden}.yrmap i.td{outline:2px solid var(--gold);outline-offset:1px}
+.yrmap .m{padding-inline-end:6px;white-space:nowrap}
+.yrnote{margin:12px 4px}.yrshare{width:100%;margin:6px 0 20px}
+.set.row:has(.two){padding-block:10px}
+.set .two{display:flex;flex-direction:column;gap:2px;text-align:start;min-width:0}.set .two b{font-weight:500}.set .two small{color:var(--muted);font-size:.8rem}
+.zkc{padding:14px 16px;display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.zkrow{display:flex;align-items:center;gap:10px;min-height:46px}.zkrow>label,.zkrow>.zkl{flex:1;min-width:0;font-size:.95rem;line-height:1.4}.zkrow small{display:block;color:var(--muted);font-size:.78rem}
+.zkrow input,.zkrow select{width:150px;max-width:46%;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:1rem;padding:0 10px;font-variant-numeric:tabular-nums;text-align:end}
+.zkrow select{text-align:start}.zkrow .zkk{width:84px}.zkrow input:focus,.zkrow select:focus{outline:2px solid var(--acc);outline-offset:1px}
+.zkrow.neg>label,.zkrow.neg>.zkl{color:var(--danger,#b3261e)}
+.zkst{display:flex;align-items:center;gap:10px;font-size:.82rem;color:var(--muted)}.zkst span{flex:1;min-width:0}.zkst .btn{height:36px;padding:0 12px;font-size:.85rem}
+.zkh{font-family:var(--title);font-size:1.05rem;margin:18px 4px 8px}.zknote{margin:0;color:var(--muted);font-size:.85rem;line-height:1.6}
+.zkres{padding:18px;display:flex;flex-direction:column;gap:8px;margin:16px 0 12px;background:linear-gradient(160deg,color-mix(in srgb,var(--acc) 14%,var(--surface)),var(--surface))}
+.zkres .zkl2{display:flex;justify-content:space-between;gap:10px;font-size:.92rem;color:var(--muted)}.zkres .zkl2 b{color:var(--ink);font-variant-numeric:tabular-nums}
+.zkres .zkbig{font-family:var(--title);font-size:2rem;color:var(--acc);font-variant-numeric:tabular-nums;line-height:1.2;margin-top:6px}
+.zkres .zkmsg{font-weight:600}.zkclr{width:100%;margin:6px 0 20px}
 </style>
 <meta name="google-site-verification" content="Dov9kO5namXfyUThM2298G-id5hvDMwEhY826MGVC1A"><link rel="canonical" href="https://athkar-almuslim.org/"><link rel="alternate" hreflang="ar" href="https://athkar-almuslim.org/"><link rel="alternate" hreflang="en" href="https://athkar-almuslim.org/en/"><link rel="alternate" hreflang="ur" href="https://athkar-almuslim.org/ur/"><link rel="alternate" hreflang="id" href="https://athkar-almuslim.org/id/"><link rel="alternate" hreflang="bn" href="https://athkar-almuslim.org/bn/"><link rel="alternate" hreflang="fa" href="https://athkar-almuslim.org/fa/"><link rel="alternate" hreflang="tr" href="https://athkar-almuslim.org/tr/"><link rel="alternate" hreflang="es" href="https://athkar-almuslim.org/es/"><link rel="alternate" hreflang="de" href="https://athkar-almuslim.org/de/"><link rel="alternate" hreflang="fr" href="https://athkar-almuslim.org/fr/"><link rel="alternate" hreflang="pt" href="https://athkar-almuslim.org/pt/"><link rel="alternate" hreflang="hi" href="https://athkar-almuslim.org/hi/"><link rel="alternate" hreflang="ru" href="https://athkar-almuslim.org/ru/"><link rel="alternate" hreflang="zh" href="https://athkar-almuslim.org/zh/"><link rel="alternate" hreflang="x-default" href="https://athkar-almuslim.org/"><meta property="og:type" content="website"><meta property="og:url" content="https://athkar-almuslim.org/"><meta property="og:image" content="https://athkar-almuslim.org/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="ar_SA"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "أذكار المسلم", "alternateName": ["أذكار المسلم", "Athkar Al-Muslim", "Adhkar al-Muslim", "Azkar Muslim", "Adkar Muslim"], "url": "https://athkar-almuslim.org/", "applicationCategory": "LifestyleApplication", "operatingSystem": "Web, Android", "inLanguage": "ar", "description": "رفيقك من أذان الفجر إلى أذكار النوم", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "أذكار المسلم", "alternateName": "Athkar Al-Muslim", "url": "https://athkar-almuslim.org/", "inLanguage": "ar"}</script><script src="/gc.js" defer></script></head>
 <body>
@@ -1048,6 +1090,8 @@ html[lang=ar] .asmmean{font-weight:600;font-size:1rem;color:var(--muted)}
   <h1 class="h1" data-t="libT"></h1>
   <p class="note" id="libSub"></p>
   <button class="card libc asmc" id="asmaCard"></button>
+  <button class="card libc asmc" id="ruqCard"></button>
+  <button class="card libc asmc" id="zakatCard"></button>
   <label class="search"><span class="sr" data-t="search"></span><input id="q" type="search" autocomplete="off"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></label>
   <p class="note" id="libNote"></p>
   <div id="libList" style="display:flex;flex-direction:column;gap:10px"></div>
@@ -1063,6 +1107,32 @@ html[lang=ar] .asmmean{font-weight:600;font-size:1rem;color:var(--muted)}
  <section class="view" id="cal" hidden>
   <div class="calbar"><button class="sq" id="calBack"></button><h1 class="h1" id="calTitle"></h1></div>
   <div id="calBody" class="calbody"></div>
+ </section>
+ <section class="view" id="year" hidden>
+  <div class="calbar"><button class="sq" id="yrBack"></button><h1 class="h1" id="yrT"></h1></div>
+  <div class="yrhero card"><button class="sq yrnav" id="yrPrev"></button><div><span id="yrLbl"></span><b id="yrY"></b></div><button class="sq yrnav" id="yrNext"></button></div>
+  <div class="yrgrid" id="yrStats"></div>
+  <h2 class="zkh" id="yrMapH"></h2>
+  <div class="card yrmapc"><div class="yrmap" id="yrMap" role="img"></div><p class="zknote" id="yrLeg"></p></div>
+  <p class="zknote yrnote" id="yrNote"></p>
+  <button class="btn yrshare" id="yrShare"></button>
+ </section>
+ <section class="view" id="zakat" hidden>
+  <div class="calbar"><button class="sq" id="zkBack"></button><h1 class="h1" id="zkT"></h1></div>
+  <p class="asmh" id="zkIntro"></p>
+  <div class="card zkc">
+   <div class="zkrow"><label for="zkCur" id="zkCurL"></label><select id="zkCur"></select></div>
+   <div class="zkrow"><label for="zkGold" id="zkGoldL"></label><input id="zkGold" inputmode="decimal" autocomplete="off"></div>
+   <div class="zkrow"><label for="zkSilver" id="zkSilverL"></label><input id="zkSilver" inputmode="decimal" autocomplete="off"></div>
+   <div class="zkst"><span id="zkPx"></span><button class="btn ghost" id="zkRef"></button></div>
+  </div>
+  <h2 class="zkh" id="zkAssetsH"></h2>
+  <div class="card zkc" id="zkAssets"></div>
+  <h2 class="zkh" id="zkNisabH"></h2>
+  <div class="card zkc"><div class="seg" id="zkBasis" role="group" style="--n:2"></div><p class="zknote" id="zkBasisN"></p></div>
+  <div class="card zkres" id="zkRes" aria-live="polite"></div>
+  <p class="note" id="zkNote"></p>
+  <button class="btn ghost zkclr" id="zkClear"></button>
  </section>
  <section class="view" id="asma" hidden>
   <div class="calbar"><button class="sq" id="asmaBack"></button><h1 class="h1" id="asmaT"></h1></div>
@@ -1174,6 +1244,15 @@ html[lang=ar] .asmmean{font-weight:600;font-size:1rem;color:var(--muted)}
    </div>
   </div>
   <div class="sgrp">
+   <h2 class="sec"><span data-t="sData"></span><span></span></h2>
+   <div class="card list">
+    <button class="set row" id="setYear"><span class="two"><b data-t="yrT"></b><small id="setYearS"></small></span><svg class="ico chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <button class="set row" id="bkExp"><span class="two"><b data-t="bkExp"></b><small data-t="bkExpS"></small></span></button>
+    <button class="set row" id="bkImp"><span class="two"><b data-t="bkImp"></b><small id="bkImpS" data-t="bkImpS"></small></span></button>
+   </div>
+   <input type="file" id="bkFile" accept="application/json,.json" hidden>
+  </div>
+  <div class="sgrp">
    <h2 class="sec"><span data-t="sAbout"></span><span></span></h2>
    <div class="card about">
     <p data-t="about"></p>
@@ -1210,9 +1289,10 @@ html[lang=ar] .asmmean{font-weight:600;font-size:1rem;color:var(--muted)}
 
  <!-- QURAN READER -->
  <section class="view" id="qread" hidden>
-  <div class="qbar"><button class="sq" id="qBack"></button><div class="tt"><h1 class="ttl" id="qTitle"></h1><span id="qSub"></span></div><button class="sq" id="qListen" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.5" height="6.5" rx="1.6"/><rect x="16.5" y="14" width="4.5" height="6.5" rx="1.6"/></svg></button><button class="sq" id="qSetBtn"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19l5-14h1l5 14M6 14h7"/><path d="M15.5 19l2.75-7h.5L21.5 19M16.4 16.6h3.2"/></svg></button></div>
+  <div class="qbar"><button class="sq" id="qBack"></button><div class="tt"><h1 class="ttl" id="qTitle"></h1><span id="qSub"></span></div><button class="sq" id="qListen" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.5" height="6.5" rx="1.6"/><rect x="16.5" y="14" width="4.5" height="6.5" rx="1.6"/></svg></button><button class="sq" id="qHifz" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><path d="M4 4l16 16"/></svg></button><button class="sq" id="qSetBtn"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19l5-14h1l5 14M6 14h7"/><path d="M15.5 19l2.75-7h.5L21.5 19M16.4 16.6h3.2"/></svg></button></div>
   <div id="qBody" style="display:flex;flex-direction:column;gap:14px"></div>
   <button class="syncpill" id="syncPill" hidden><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg><span data-t="backToAyah"></span></button>
+  <div class="hifzbar" id="hifzBar" hidden><span id="hzCount"></span><button id="hzHide"></button><button class="pri" id="hzNext"></button><button id="hzOff" class="x"></button></div>
   <div class="qnav"><button class="btn ghost" id="qPrevS"></button><button class="btn ghost" id="qNextS"></button></div>
  </section>
 
@@ -1223,6 +1303,7 @@ html[lang=ar] .asmmean{font-weight:600;font-size:1rem;color:var(--muted)}
   <div class="track"><i id="fill"></i></div>
   <div class="card dcard" id="card">
    <div class="chead"><span class="kind" id="kind"></span><div class="acts">
+    <button class="act" id="aud" hidden></button>
     <button class="act" id="share"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M8 8l4-4 4 4M5 13v6a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6"/></svg></button>
     <button class="act" id="copy"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg></button>
     <button class="act" id="star" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8Z"/></svg></button>
@@ -1233,6 +1314,7 @@ html[lang=ar] .asmmean{font-weight:600;font-size:1rem;color:var(--muted)}
     <p class="tl" id="tlText" lang="ar-Latn" dir="ltr" hidden></p>
     <p class="mean" id="meanText" hidden></p>
     <div class="fadl" id="fadl" hidden></div>
+    <small class="audsrc" id="audSrc" hidden></small>
    </div>
    <div class="toggles" id="toggles"></div>
    <div class="counter" id="counter" role="button" tabindex="0">
