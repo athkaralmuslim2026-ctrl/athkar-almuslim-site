@@ -39,12 +39,12 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--ink)}
 
 /* frosted glass cards */
-.card:not(.pnext):not(.band),.libc,.tile,.hit,.chap,.srow{
+.card:not(.pnext):not(.band):not(.apc),.libc,.tile,.hit,.chap,.srow{
   background:linear-gradient(155deg,var(--lg-card),color-mix(in srgb,var(--lg-card) 55%,transparent))!important;
   border:1.5px solid var(--lg-line)!important;border-radius:28px!important;
   box-shadow:inset 0 1.5px 0 var(--lg-edge),var(--lg-shadow)!important;
   -webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%)}
-.card small,.libc span:not(.asmi),.srow small,.prow.sub,.zkrow small{color:var(--lg-ink2)!important}
+.card:not(.apc) small,.libc span:not(.asmi),.srow small,.prow.sub,.zkrow small{color:var(--lg-ink2)!important}
 .search{background:var(--lg-card)!important;border:1.5px solid var(--lg-line)!important;border-radius:999px!important;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
 
 /* home header: depth on the prayer-time colour, glass prayer chips */
@@ -63,10 +63,13 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 /* ---------- 3. Accessibility and low-end phones: solid surfaces ---------- */
 @media (prefers-reduced-transparency:reduce){
   .card,.libc,.tile,.hit,.chap,.srow,.search,.pchip,.sec>span:first-child{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-  .card:not(.pnext):not(.band),.libc,.tile,.hit,.chap,.srow,.search,.sec>span:first-child{background:var(--surface)!important}}
+  .card:not(.pnext):not(.band):not(.apc),.libc,.tile,.hit,.chap,.srow,.search,.sec>span:first-child{background:var(--surface)!important}}
 body.lite .card,body.lite .libc,body.lite .tile,body.lite .hit,body.lite .chap,body.lite .srow,body.lite .search,body.lite .pchip,body.lite .sec>span:first-child{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-body.lite .card:not(.pnext):not(.band),body.lite .libc,body.lite .tile,body.lite .srow{background:var(--surface)!important}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.card:not(.pnext):not(.band),.libc,.tile,.srow,.search{background:var(--surface)!important}}
+body.lite .card:not(.pnext):not(.band):not(.apc),body.lite .libc,body.lite .tile,body.lite .srow{background:var(--surface)!important}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.card:not(.pnext):not(.band):not(.apc),.libc,.tile,.srow,.search{background:var(--surface)!important}}
 @media (forced-colors:active){body::before{display:none}}
 /* reader and Quran header counters: stronger than --muted so they read on the glass sky */
 .rbar .tt span,.qbar .tt span{color:var(--lg-ink2)!important;font-weight:600}
+/* the Google Play announcement keeps its own dark emerald card, with a glass edge, so its gold and cream text stays readable */
+.card.apc{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:28px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 0 0 1px rgba(243,212,147,.28),0 22px 44px -24px rgba(14,59,52,.6)!important}
+.card.apc .x{width:44px;height:44px}
