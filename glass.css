@@ -1,0 +1,72 @@
+/* أذكار المسلم — Liquid glass + UI/UX audit fixes (v3.36 / app 1.4.1).
+   Loaded after the main stylesheet and built on the same theme variables, so light/dark, RTL and every language follow.
+   --sky1/--sky2 colour the emerald sky behind the top of each screen; the app's wallpaper-colours option overrides them. */
+
+/* ---------- 1. Audit fixes (apply with or without glass) ---------- */
+/* 48px touch targets (Android guideline): switches keep their 32px look inside a 48px box */
+.switch{height:48px!important;padding:8px 0!important;background-clip:content-box!important;box-sizing:border-box}
+.switch::after{top:12px!important}
+.switch:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:99px}
+.tg{height:44px!important}
+#zkRef{min-height:44px}
+.fdtag{font-size:max(12px,.78rem)!important}
+/* stronger secondary text */
+.srow small,.zkrow small,.zknote,.ahead small{color:var(--muted)!important;opacity:1!important}
+
+/* ---------- 2. Liquid glass ---------- */
+:root{--sky1:#0E3B34;--sky2:#1F6B5E;--lg-glow-a:rgba(31,107,94,.30);--lg-glow-b:rgba(200,163,101,.34);
+  --lg-card:rgba(255,253,248,.66);--lg-edge:rgba(255,255,255,.92);--lg-line:rgba(255,255,255,.72);--lg-shadow:0 22px 44px -26px rgba(14,59,52,.42);
+  --lg-ink2:color-mix(in srgb,var(--ink) 80%,transparent)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sky1:#06201C;--sky2:#0F4A41;--lg-glow-a:rgba(46,150,128,.34);--lg-glow-b:rgba(216,185,122,.16);
+  --lg-card:rgba(255,255,255,.115);--lg-edge:rgba(255,255,255,.22);--lg-line:rgba(255,255,255,.15);--lg-shadow:0 22px 44px -22px rgba(0,0,0,.8);
+  --lg-ink2:color-mix(in srgb,var(--ink) 86%,transparent)}}
+:root[data-theme="dark"]{--sky1:#06201C;--sky2:#0F4A41;--lg-glow-a:rgba(46,150,128,.34);--lg-glow-b:rgba(216,185,122,.16);
+  --lg-card:rgba(255,255,255,.115);--lg-edge:rgba(255,255,255,.22);--lg-line:rgba(255,255,255,.15);--lg-shadow:0 22px 44px -22px rgba(0,0,0,.8);
+  --lg-ink2:color-mix(in srgb,var(--ink) 86%,transparent)}
+
+/* the emerald sky: behind the top of every screen only, then soft emerald/gold light further down */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(56vmax 30vmax at 100% 2%,var(--lg-glow-b),transparent 62%),
+             radial-gradient(44vmax 34vmax at 0% 55%,var(--lg-glow-a),transparent 64%),
+             radial-gradient(50vmax 36vmax at 85% 100%,var(--lg-glow-a),transparent 64%),
+             linear-gradient(180deg,var(--sky1) 0,var(--sky2) 150px,color-mix(in srgb,var(--sky2) 30%,var(--bg)) 300px,var(--bg) 430px)}
+
+/* text that sits on the sky: page titles and the line under them */
+.view>.h1,.view>.note:first-of-type,.calbar .h1,.full>.h1,.full .h1,#libSub,.view>div>.h1{color:#FFFDF8!important;text-shadow:0 1px 12px rgba(0,0,0,.25)}
+.calbar .sq,.view>div>.sq{background:rgba(255,255,255,.16)!important;border-color:rgba(255,255,255,.35)!important;color:#FFFDF8!important}
+/* section titles: on a glass pill, so they read on the sky or on cream */
+.sec>span:first-child:not(:empty){padding:5px 12px;border-radius:999px;background:var(--lg-card);border:1px solid var(--lg-line);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--ink)}
+
+/* frosted glass cards */
+.card:not(.pnext):not(.band),.libc,.tile,.hit,.chap,.srow{
+  background:linear-gradient(155deg,var(--lg-card),color-mix(in srgb,var(--lg-card) 55%,transparent))!important;
+  border:1.5px solid var(--lg-line)!important;border-radius:28px!important;
+  box-shadow:inset 0 1.5px 0 var(--lg-edge),var(--lg-shadow)!important;
+  -webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%)}
+.card small,.libc span:not(.asmi),.srow small,.prow.sub,.zkrow small{color:var(--lg-ink2)!important}
+.search{background:var(--lg-card)!important;border:1.5px solid var(--lg-line)!important;border-radius:999px!important;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+
+/* home header: depth on the prayer-time colour, glass prayer chips */
+.band{background:linear-gradient(160deg,color-mix(in srgb,var(--band) 70%,#fff) 0%,var(--band) 40%,color-mix(in srgb,var(--band) 55%,#000) 100%)!important;
+  border-radius:0 0 36px 36px!important;box-shadow:0 30px 60px -30px color-mix(in srgb,var(--band) 90%,transparent),inset 0 -1px 0 rgba(255,255,255,.2)!important}
+.pchip{background:rgba(255,255,255,.16)!important;border:1px solid rgba(255,255,255,.35)!important;border-radius:18px!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.pchip.on{background:rgba(255,255,255,.94)!important;color:var(--em-deep)!important;box-shadow:0 10px 24px -10px rgba(0,0,0,.4)}
+
+/* buttons, switches, tab bar */
+.btn:not(.ghost){border-radius:999px!important;background:linear-gradient(180deg,color-mix(in srgb,var(--btn) 75%,#fff),var(--btn))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 12px 24px -12px var(--btn)}
+.switch:not([aria-checked="true"]){box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ink) 38%,transparent)}
+.switch:not([aria-checked="true"])::after{box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.nav{border-radius:30px!important;border:1.5px solid var(--lg-line)!important;box-shadow:inset 0 1.5px 0 var(--lg-edge),0 20px 40px -20px rgba(0,0,0,.45)!important}
+.nav .nb[aria-current="page"]{border-radius:22px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 18px -8px var(--acc)}
+
+/* ---------- 3. Accessibility and low-end phones: solid surfaces ---------- */
+@media (prefers-reduced-transparency:reduce){
+  .card,.libc,.tile,.hit,.chap,.srow,.search,.pchip,.sec>span:first-child{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  .card:not(.pnext):not(.band),.libc,.tile,.hit,.chap,.srow,.search,.sec>span:first-child{background:var(--surface)!important}}
+body.lite .card,body.lite .libc,body.lite .tile,body.lite .hit,body.lite .chap,body.lite .srow,body.lite .search,body.lite .pchip,body.lite .sec>span:first-child{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+body.lite .card:not(.pnext):not(.band),body.lite .libc,body.lite .tile,body.lite .srow{background:var(--surface)!important}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.card:not(.pnext):not(.band),.libc,.tile,.srow,.search{background:var(--surface)!important}}
+@media (forced-colors:active){body::before{display:none}}
+/* reader and Quran header counters: stronger than --muted so they read on the glass sky */
+.rbar .tt span,.qbar .tt span{color:var(--lg-ink2)!important;font-weight:600}
