@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.Athkar.Almuslim",
+    "sha256_cert_fingerprints": ["1D:BA:57:43:5C:AB:51:5F:D0:35:82:92:7F:40:CF:06:40:9A:31:7B:5C:24:05:7E:FA:13:34:F0:75:18:F5:A8"]
+  }
+}]
