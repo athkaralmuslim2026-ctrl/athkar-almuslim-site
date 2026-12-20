@@ -73,3 +73,5 @@ body.lite .card:not(.pnext):not(.band):not(.apc),body.lite .libc,body.lite .tile
 /* the Google Play announcement keeps its own dark emerald card, with a glass edge, so its gold and cream text stays readable */
 .card.apc{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:28px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 0 0 1px rgba(243,212,147,.28),0 22px 44px -24px rgba(14,59,52,.6)!important}
 .card.apc .x{width:44px;height:44px}
+
+#pNote{color:var(--muted)!important;text-shadow:none!important}
