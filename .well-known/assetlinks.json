@@ -1,8 +1,16 @@
-[{
-  "relation": ["delegate_permission/common.handle_all_urls"],
-  "target": {
-    "namespace": "android_app",
-    "package_name": "com.Athkar.Almuslim",
-    "sha256_cert_fingerprints": ["1D:BA:57:43:5C:AB:51:5F:D0:35:82:92:7F:40:CF:06:40:9A:31:7B:5C:24:05:7E:FA:13:34:F0:75:18:F5:A8"]
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.Athkar.Almuslim",
+      "sha256_cert_fingerprints": [
+        "1D:BA:57:43:5C:AB:51:5F:D0:35:82:92:7F:40:CF:06:40:9A:31:7B:5C:24:05:7E:FA:13:34:F0:75:18:F5:A8",
+        "27:70:0D:FD:09:60:DF:AB:E3:B2:54:FE:F0:92:64:CB:F7:D0:52:D5:53:CE:FF:9F:0B:10:0E:A1:02:F6:9F:EC",
+        "98:68:B3:72:2F:2A:3A:D8:C7:B5:BD:E0:F3:3C:C2:F7:EC:97:6F:8E:82:52:C1:3B:A8:D5:3A:39:D2:28:C1:D0"
+      ]
+    }
   }
-}]
+]
