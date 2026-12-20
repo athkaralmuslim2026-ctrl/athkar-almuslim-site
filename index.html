@@ -1051,6 +1051,19 @@ html[lang=ar] .asmmean{font-weight:600;font-size:1rem;color:var(--muted)}
 #zkBack{display:none}
 .privacy main,.privacy body,body{overflow-wrap:break-word}
 </style>
+<style>
+.rmd{border-radius:24px;box-shadow:0 18px 40px -22px rgba(16,35,63,.7),inset 0 0 0 1px rgba(232,199,122,.25);padding:16px;display:flex;flex-direction:column;gap:12px;background:linear-gradient(160deg,#1A2D52,#10233f);color:#FFFDF8;border:0}
+.rmd .rmhd{display:flex;align-items:center;gap:8px;color:#E8C77A}.rmd .rmhd b{font-size:1rem}
+.rmd .rmbig{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0}.rmd .rmbig b{font-family:var(--title);font-size:2rem;line-height:1.2}.rmd .rmbig .l{font-size:.86rem;opacity:.85}
+.rmd .rmlast{margin:0;text-align:center;font-size:.84rem;color:#E8C77A}
+.rmd .rmacts{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
+.rmd .rmchip{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,253,248,.35);background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer}
+.rmd .rmchip.on{background:#E8C77A;color:#1A2D52;border-color:#E8C77A}.rmd .rmcount{font-size:.82rem;opacity:.85}
+.rmd .rmrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rmd .rmrow .btn{background:rgba(255,253,248,.12)!important;color:#FFFDF8!important;border:0!important;min-height:44px;box-shadow:none!important}
+.rmd .rmbox{background:rgba(255,253,248,.08);border-radius:14px;padding:12px}.rmd .rmdua .ar{font-family:"Amiri Quran",Amiri,serif;font-size:1.25rem;line-height:2;margin:0;text-align:center}
+.rmd .rmdua .mn{margin:6px 0 0;font-size:.86rem;text-align:center;opacity:.9}.rmd .rmdua small{display:block;text-align:center;margin-top:6px;color:#E8C77A;font-size:.76rem}
+.rmd.soon{background:linear-gradient(160deg,#1A2D52,#23406b)}.rmd .rms{margin:0;font-size:.9rem;line-height:1.7;opacity:.9}.rmd.soon .btn{background:#E8C77A!important;color:#1A2D52!important;border:0!important;align-self:flex-start;box-shadow:none!important}
+</style>
 </head>
 <body>
 
@@ -1070,6 +1083,7 @@ html[lang=ar] .asmmean{font-weight:600;font-size:1rem;color:var(--muted)}
    <div class="pchips" id="pchips"></div>
   </div>
   <div class="hmain">
+   <section class="rmd" id="rmdCard" hidden aria-live="polite"></section>
    <button class="card now" id="nowCard"></button>
    <section class="card stcard" id="stCard" aria-live="polite"></section>
    <button class="card qcont" id="qHomeCard"></button>
