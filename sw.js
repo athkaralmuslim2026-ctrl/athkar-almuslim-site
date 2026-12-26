@@ -3,7 +3,7 @@
    Quran data + fonts: cache first, in a separate cache that survives site updates (bump DATA only when those files change),
    so returning visitors don't download the Quran text and fonts again after each release.
    Only successful, same-origin, basic responses are cached. */
-const CACHE='athkar-v3.43';
+const CACHE='athkar-v3.43b';
 const DATA='athkar-data-1';
 const CORE=['./','index.html','app.js','err.js','fonts.css','glass.css','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(Promise.all([
