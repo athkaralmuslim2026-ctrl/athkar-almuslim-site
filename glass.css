@@ -26,22 +26,19 @@
 
 /* the emerald sky: behind the top of every screen only, then soft emerald/gold light further down */
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background:radial-gradient(56vmax 30vmax at 100% 2%,var(--lg-glow-b),transparent 62%),
-             radial-gradient(44vmax 34vmax at 0% 55%,var(--lg-glow-a),transparent 64%),
-             radial-gradient(50vmax 36vmax at 85% 100%,var(--lg-glow-a),transparent 64%),
-             linear-gradient(180deg,var(--sky1) 0,var(--sky2) 150px,color-mix(in srgb,var(--sky2) 30%,var(--bg)) 300px,var(--bg) 430px)}
+  background:linear-gradient(180deg,var(--sky1) 0,var(--sky2) 118px,color-mix(in srgb,var(--sky2) 22%,var(--bg)) 210px,var(--bg) 290px)}
 
 /* text that sits on the sky: page titles and the line under them */
 .view>.h1,.view>.note:first-of-type,.calbar .h1,.full>.h1,.full .h1,#libSub,.view>div>.h1{color:#FFFDF8!important;text-shadow:0 1px 12px rgba(0,0,0,.25)}
 .calbar .sq,.view>div:not(.qbar)>.sq{background:rgba(255,255,255,.16)!important;border-color:rgba(255,255,255,.35)!important;color:#FFFDF8!important}
 /* section titles: on a glass pill, so they read on the sky or on cream */
-.sec>span:first-child:not(:empty){padding:5px 12px;border-radius:999px;background:var(--lg-card);border:1px solid var(--lg-line);
-  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--ink)}
+.sec>span:first-child:not(:empty){color:var(--ink);font-size:1.06rem;font-weight:700}
+.sec>span:first-child:not(:empty)::before{display:none!important}
 
 /* frosted glass cards */
 .card:not(.pnext):not(.band):not(.apc),.libc,.tile,.hit,.chap,.srow{
   background:linear-gradient(155deg,var(--lg-card),color-mix(in srgb,var(--lg-card) 55%,transparent))!important;
-  border:1.5px solid var(--lg-line)!important;border-radius:28px!important;
+  border:1.5px solid var(--lg-line)!important;border-radius:24px!important;
   box-shadow:inset 0 1.5px 0 var(--lg-edge),var(--lg-shadow)!important;
   -webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%)}
 .card:not(.apc) small,.libc span:not(.asmi),.srow small,.prow.sub,.zkrow small{color:var(--lg-ink2)!important}
@@ -49,34 +46,34 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 
 /* home header: depth on the prayer-time colour, glass prayer chips */
 .band{background:linear-gradient(160deg,color-mix(in srgb,var(--band) 70%,#fff) 0%,var(--band) 40%,color-mix(in srgb,var(--band) 55%,#000) 100%)!important;
-  border-radius:0 0 36px 36px!important;box-shadow:0 30px 60px -30px color-mix(in srgb,var(--band) 90%,transparent),inset 0 -1px 0 rgba(255,255,255,.2)!important}
-.pchip{background:rgba(255,255,255,.16)!important;border:1px solid rgba(255,255,255,.35)!important;border-radius:18px!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  border-radius:0 0 24px 24px!important;box-shadow:0 30px 60px -30px color-mix(in srgb,var(--band) 90%,transparent),inset 0 -1px 0 rgba(255,255,255,.2)!important}
+.pchip{background:rgba(255,255,255,.16)!important;border:1px solid rgba(255,255,255,.35)!important;border-radius:16px!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 .pchip.on{background:rgba(255,255,255,.94)!important;color:var(--em-deep)!important;box-shadow:0 10px 24px -10px rgba(0,0,0,.4)}
 
 /* buttons, switches, tab bar */
 .btn:not(.ghost){border-radius:999px!important;background:linear-gradient(180deg,color-mix(in srgb,var(--btn) 75%,#fff),var(--btn))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 12px 24px -12px var(--btn)}
 .switch:not([aria-checked="true"]){background-color:color-mix(in srgb,var(--ink) 48%,var(--surface))}
 .switch:not([aria-checked="true"])::after{box-shadow:0 1px 4px rgba(0,0,0,.35)}
-.nav{border-radius:30px!important;border:1.5px solid var(--lg-line)!important;box-shadow:inset 0 1.5px 0 var(--lg-edge),0 20px 40px -20px rgba(0,0,0,.45)!important}
-.nav .nb[aria-current="page"]{border-radius:22px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 18px -8px var(--acc)}
+.nav{border-radius:24px!important;border:1.5px solid var(--lg-line)!important;box-shadow:inset 0 1.5px 0 var(--lg-edge),0 20px 40px -20px rgba(0,0,0,.45)!important}
+.nav .nb[aria-current="page"]{border-radius:24px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 18px -8px var(--acc)}
 
 /* ---------- 3. Accessibility and low-end phones: solid surfaces ---------- */
 @media (prefers-reduced-transparency:reduce){
   .card,.libc,.tile,.hit,.chap,.srow,.search,.pchip,.sec>span:first-child{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-  .card:not(.pnext):not(.band):not(.apc),.libc,.tile,.hit,.chap,.srow,.search,.sec>span:first-child{background:var(--surface)!important}}
-body.lite .card,body.lite .libc,body.lite .tile,body.lite .hit,body.lite .chap,body.lite .srow,body.lite .search,body.lite .pchip,body.lite .sec>span:first-child{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  .card:not(.pnext):not(.band):not(.apc),.libc,.tile,.hit,.chap,.srow,.search{background:var(--surface)!important}}
+body.lite .card,body.lite .libc,body.lite .tile,body.lite .hit,body.lite .chap,body.lite .srow,body.lite .search,body.lite .pchip{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 body.lite .card:not(.pnext):not(.band):not(.apc),body.lite .libc,body.lite .tile,body.lite .srow{background:var(--surface)!important}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.card:not(.pnext):not(.band):not(.apc),.libc,.tile,.srow,.search{background:var(--surface)!important}}
 @media (forced-colors:active){body::before{display:none}}
 /* reader and Quran header counters: stronger than --muted so they read on the glass sky */
 .rbar .tt span,.qbar .tt span{color:var(--lg-ink2)!important;font-weight:600}
 /* the Google Play announcement keeps its own dark emerald card, with a glass edge, so its gold and cream text stays readable */
-.card.apc{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:28px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 0 0 1px rgba(243,212,147,.28),0 22px 44px -24px rgba(14,59,52,.6)!important}
+.card.apc{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:24px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 0 0 1px rgba(243,212,147,.28),0 22px 44px -24px rgba(14,59,52,.6)!important}
 .card.apc .x{width:44px;height:44px}
 
 #pNote{color:var(--muted)!important;text-shadow:none!important}
 /* surah bar: readable buttons on the light bar, rounded like the rest */
-.qbar{border-radius:20px;padding:8px 10px!important;box-shadow:0 6px 20px -12px rgba(0,0,0,.45)}
+.qbar{border-radius:16px;padding:8px 10px!important;box-shadow:0 6px 20px -12px rgba(0,0,0,.45)}
 .qbar .ttl{text-shadow:none!important}
 /* adhkar counter: its title sits on the dark green sky in both themes */
 .rbar .ttl{color:#FFFDF8!important}.rbar .tt span{color:rgba(255,253,248,.88)!important}
@@ -88,3 +85,48 @@ body.lite .card:not(.pnext):not(.band):not(.apc),body.lite .libc,body.lite .tile
 #tgt button:not([aria-pressed="true"]){color:var(--ink)!important}
 .band .pchip:not(.now):not(.on),.band #langBtn,.band .bb{background-color:rgba(20,10,0,.3)!important}
 #listen>.note.note{color:var(--muted)!important;text-shadow:none}
+
+/* ---------- Design review (v3.49) ---------- */
+.sec{margin-top:14px!important}
+/* gold is ornament, emerald is action */
+.libc::before,.now::before,.dcard::before,.qcont::before{display:none!important}
+.libc>.ico,.libc .ico{color:var(--acc)}
+/* kufi belongs to the brand and page titles; inside cards the text face reads faster */
+.now .t,.pnext b,.libc b,.qcont b,.khrow b,.khhd b{font-family:"IBM Plex Sans Arabic","IBM Plex Sans",sans-serif;font-weight:700}
+:root[lang="ur"] .now .t,:root[lang="fa"] .now .t,:root[lang="hi"] .now .t,:root[lang="bn"] .now .t{font-family:inherit}
+.prow{padding-inline:18px 8px!important}
+@media (max-width:1023px){#zkBack{display:grid!important}}
+@media (min-width:1024px){.calside .sec{color:#FFFDF8}#lsList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.qdial .n{fill:var(--ink);font-size:14px;paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.qtxt b{font-family:inherit}
+/* one-time adhkar: a clear button instead of the bead string, and more room for the text */
+.counter.one{border-top:0;padding:6px 16px 14px}.counter.one .times,.counter.one .beads,.counter.one .cnt{display:none}
+.counter.one .hint{width:100%;min-height:50px;display:grid;place-items:center;border-radius:999px;background:var(--btn);color:var(--on-btn)!important;font-size:1.06rem;font-weight:700}
+.dcard.done .counter.one .hint{background:var(--acc-soft);color:var(--acc)!important}
+.tring .cnt b.go{font-size:2.1rem}
+#lsNow{min-width:0}.rcgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}.rcone{padding:12px 16px}.rcone>div{flex:1;min-width:0}.rcone small{display:block;color:var(--muted);font-size:.94rem}.rcone b{font-size:1.06rem}.rcone .chg{color:var(--acc)!important;font-weight:700;font-size:.94rem}
+.calside{display:flex;flex-direction:column;gap:12px}
+.qduo{display:grid;gap:10px}
+.qduo.two{grid-template-columns:repeat(2,minmax(0,1fr))}.qduo.two .khrow span,.qduo.two .alib span{display:none}.qduo.two .khcard{padding:0}.qduo.two .khrow,.qduo.two .alib{padding:14px 12px;gap:10px;min-height:60px;align-items:center;height:100%}.qduo.two b{font-size:1.06rem;line-height:1.35}.qduo.two .ico,.qduo.two svg{width:26px;height:26px;flex:none;color:var(--acc)}
+.sintro summary{list-style:none}.sintro summary::-webkit-details-marker{display:none}
+.sintro summary::after{content:"";width:8px;height:8px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg);margin-inline-start:auto;transition:transform .2s}.sintro[open] summary::after{transform:rotate(225deg)}
+@media (max-width:1023px){
+  .nav .nb[data-go="zakat"]{display:none}.nav .in{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+  #home .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #home .tile{align-items:center;text-align:center;padding:14px 6px;gap:6px}#home .tile .tp{justify-content:center;position:relative;width:100%}#home .tile .ok{position:absolute;top:0;inset-inline-end:2px}#home .tile .meta{justify-content:center}#home .tile .meta span:empty{display:none}#home .tile .meta span+span{display:none}#home .tile.zero .bar{display:none}#home .tile .bar{width:80%}
+}
+@media (min-width:1024px){
+  body[data-view="home"] .nnext{display:none}
+  .calbody{max-width:1120px}.calbody.duo{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,1fr);gap:16px 24px;align-items:start}.calbody.duo>.calhd{grid-column:1}.calbody.duo>.caltoday{grid-column:1;justify-self:center}.calbody.duo>.calgrid{grid-column:1}.calbody.duo>.calside{grid-column:2;grid-row:1/4;margin-top:6px}
+  .rcgrid{grid-template-columns:minmax(0,1fr) auto;align-items:center}.rcgrid .btn{height:100%}
+  #fav .empty{max-width:640px}
+  #year{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px;align-content:start;align-items:start}#year>*{margin:0;grid-column:1/-1}#year>.yrhero,#year>.week{grid-column:auto}#year>.sec{display:none}
+}
+@media (max-width:430px){
+  .pchip{font-size:.78rem!important;padding-inline:2px!important}.pchip b{font-size:.82rem;letter-spacing:-.01em}
+  .ctl{font-size:.82rem!important;padding-inline:3px}.nav .nb{font-size:.8rem!important;letter-spacing:-.01em}
+  .band .brand{font-size:1.12rem;min-width:0}.band .bb.wide{font-size:.85rem;padding-inline:10px}
+  #home .tile b{font-size:.94rem;hyphens:auto;-webkit-hyphens:auto;max-width:100%}
+}
+@media (max-width:380px){.band .brand{font-size:.95rem;overflow-wrap:anywhere}#home .tile b{font-size:.85rem}.ctl{font-size:.8rem}}
+:root[lang="ur"] .pchip b,:root[lang="hi"] .pchip b,:root[lang="bn"] .pchip b{white-space:normal;line-height:1.25;text-align:center}
