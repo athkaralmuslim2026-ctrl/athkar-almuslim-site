@@ -87,3 +87,4 @@ body.lite .card:not(.pnext):not(.band):not(.apc),body.lite .libc,body.lite .tile
 .calgrid{background:var(--surface);border-radius:24px;padding:12px 10px;box-shadow:0 10px 30px -18px rgba(0,0,0,.5)}
 #tgt button:not([aria-pressed="true"]){color:var(--ink)!important}
 .band .pchip:not(.now):not(.on),.band #langBtn,.band .bb{background-color:rgba(20,10,0,.3)!important}
+#listen>.note.note{color:var(--muted)!important;text-shadow:none}

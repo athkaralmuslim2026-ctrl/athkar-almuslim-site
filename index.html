@@ -21,7 +21,19 @@
 <link rel="stylesheet" href="fonts.css">
 <meta property="og:title" content="أذكار المسلم">
 <meta property="og:description" content="رفيقك من أذان الفجر إلى أذكار النوم: القرآن الكريم وتفسيره، وأذكار «حصن المسلم» بعدّاد، ومواقيت الصلاة والأذان والقبلة.">
-<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-size:14px}img{max-width:100%}</style>
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-size:14px}img{max-width:100%}
+#lsList .lsrow,#dlList .lsrow{grid-template-columns:auto minmax(0,1fr) auto auto;gap:10px}
+.dlcard{width:100%}.dlcard small{display:block;color:var(--muted);font-size:.82rem;line-height:1.5}.dlcard:disabled{opacity:1;cursor:default}
+.dlb[data-m="ok"]{color:var(--acc);background:var(--acc-soft);border-color:transparent}
+.dlring{width:30px;height:30px;fill:none;stroke:var(--line);stroke-width:3}.dlring .v{stroke:var(--acc);stroke-dasharray:100;stroke-dashoffset:100;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset .3s}.dlring path{fill:var(--acc);stroke:none}
+.dlw{width:100%;display:flex;align-items:center;justify-content:center;gap:8px}.dlw .ico,.dlw .dlring{width:22px;height:22px;flex:none}
+#dlList{max-height:46vh;overflow:auto}#dlList .lsn b{font-size:1rem}#dlSheet #dlAll{background:transparent!important;box-shadow:none;border:1px solid var(--line);color:var(--warn)}#dlSheet .dlx.sure,#dlSheet #dlAll.sure{background:#B3352B;color:#fff;border-color:#B3352B}
+.plmore{display:grid;place-items:center;width:44px;height:32px;border:0;border-radius:999px;background:transparent;color:var(--muted);cursor:pointer;flex:none;padding:0;margin-inline-end:-6px}.plmore .ico{width:18px;height:18px}.plmore.on{background:var(--acc-soft);color:var(--acc)}.plmore.on .ico{fill:currentColor}.plmore:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.slh{margin:6px 0 0;font-size:1rem}#slOpts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#slOpts .chip{width:auto;margin:0;min-height:44px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:inherit;font:inherit;font-size:.92rem;cursor:pointer;padding:6px}#slOpts .chip[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--bg);font-weight:700}
+.apc.ios img{border-radius:13px}.apc.ios .btn{margin-top:4px}html[lang="ar"] .apc.ios ol{list-style:arabic-indic}.apc.ios ol{margin:14px 0 0;padding-inline-start:22px;display:grid;gap:8px;line-height:1.7}
+.rplink{align-self:center;display:inline-block;min-height:40px;padding:6px 12px;border:0;background:none;color:var(--muted);font:inherit;font-size:.86rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.about .rplink{padding-inline:0;align-self:start}
+.rpref{margin:0;padding:10px 14px;border-radius:14px;background:var(--bg);border:1px solid var(--line);white-space:pre-line;line-height:1.9;font-size:.95rem}.rpw{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;font-weight:600}.rpw textarea{width:100%;box-sizing:border-box;font:inherit;font-weight:400;font-size:16px;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:inherit;resize:vertical}.rpto{margin:0;text-align:center;color:var(--muted);font-size:.88rem;user-select:all}
+</style>
 <style>
 /* Layout: "dawn to night" — a header band whose colour follows the current prayer period, cards on a cool porcelain ground,
    one dhikr per screen with a misbaha bead-string counter. Desktop: right sidebar + list pane + focused card. */
@@ -1042,7 +1054,7 @@ html[lang=ar] .asmmean{font-weight:600;font-size:1rem;color:var(--muted)}
 .zkres .zkbig{font-family:var(--title);font-size:2rem;color:var(--acc);font-variant-numeric:tabular-nums;line-height:1.2;margin-top:6px}
 .zkres .zkmsg{font-weight:600}.zkclr{width:100%;margin:6px 0 20px}
 </style>
-<meta name="google-site-verification" content="Dov9kO5namXfyUThM2298G-id5hvDMwEhY826MGVC1A"><link rel="canonical" href="https://athkar-almuslim.org/"><link rel="alternate" hreflang="ar" href="https://athkar-almuslim.org/"><link rel="alternate" hreflang="en" href="https://athkar-almuslim.org/en/"><link rel="alternate" hreflang="ur" href="https://athkar-almuslim.org/ur/"><link rel="alternate" hreflang="id" href="https://athkar-almuslim.org/id/"><link rel="alternate" hreflang="bn" href="https://athkar-almuslim.org/bn/"><link rel="alternate" hreflang="fa" href="https://athkar-almuslim.org/fa/"><link rel="alternate" hreflang="tr" href="https://athkar-almuslim.org/tr/"><link rel="alternate" hreflang="es" href="https://athkar-almuslim.org/es/"><link rel="alternate" hreflang="de" href="https://athkar-almuslim.org/de/"><link rel="alternate" hreflang="fr" href="https://athkar-almuslim.org/fr/"><link rel="alternate" hreflang="pt" href="https://athkar-almuslim.org/pt/"><link rel="alternate" hreflang="hi" href="https://athkar-almuslim.org/hi/"><link rel="alternate" hreflang="ru" href="https://athkar-almuslim.org/ru/"><link rel="alternate" hreflang="zh" href="https://athkar-almuslim.org/zh/"><link rel="alternate" hreflang="x-default" href="https://athkar-almuslim.org/"><meta property="og:type" content="website"><meta property="og:url" content="https://athkar-almuslim.org/"><meta property="og:image" content="https://athkar-almuslim.org/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="ar_SA"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "أذكار المسلم", "alternateName": ["أذكار المسلم", "Athkar Al-Muslim", "Adhkar al-Muslim", "Azkar Muslim", "Adkar Muslim"], "url": "https://athkar-almuslim.org/", "applicationCategory": "LifestyleApplication", "operatingSystem": "Web, Android", "inLanguage": "ar", "description": "رفيقك من أذان الفجر إلى أذكار النوم", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "installUrl": "https://play.google.com/store/apps/details?id=com.Athkar.Almuslim"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "أذكار المسلم", "alternateName": "Athkar Al-Muslim", "url": "https://athkar-almuslim.org/", "inLanguage": "ar"}</script><script src="/gc.js" defer></script><link rel="stylesheet" href="glass.css">
+<meta name="google-site-verification" content="Dov9kO5namXfyUThM2298G-id5hvDMwEhY826MGVC1A"><link rel="canonical" href="https://athkar-almuslim.org/"><link rel="alternate" hreflang="ar" href="https://athkar-almuslim.org/"><link rel="alternate" hreflang="en" href="https://athkar-almuslim.org/en/"><link rel="alternate" hreflang="ur" href="https://athkar-almuslim.org/ur/"><link rel="alternate" hreflang="id" href="https://athkar-almuslim.org/id/"><link rel="alternate" hreflang="bn" href="https://athkar-almuslim.org/bn/"><link rel="alternate" hreflang="fa" href="https://athkar-almuslim.org/fa/"><link rel="alternate" hreflang="tr" href="https://athkar-almuslim.org/tr/"><link rel="alternate" hreflang="es" href="https://athkar-almuslim.org/es/"><link rel="alternate" hreflang="de" href="https://athkar-almuslim.org/de/"><link rel="alternate" hreflang="fr" href="https://athkar-almuslim.org/fr/"><link rel="alternate" hreflang="pt" href="https://athkar-almuslim.org/pt/"><link rel="alternate" hreflang="hi" href="https://athkar-almuslim.org/hi/"><link rel="alternate" hreflang="ru" href="https://athkar-almuslim.org/ru/"><link rel="alternate" hreflang="zh" href="https://athkar-almuslim.org/zh/"><link rel="alternate" hreflang="x-default" href="https://athkar-almuslim.org/"><meta property="og:type" content="website"><meta property="og:url" content="https://athkar-almuslim.org/"><meta property="og:image" content="https://athkar-almuslim.org/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="ar_SA"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "أذكار المسلم", "alternateName": ["أذكار المسلم", "Athkar Al-Muslim", "Adhkar al-Muslim", "Azkar Muslim", "Adkar Muslim"], "url": "https://athkar-almuslim.org/", "applicationCategory": "LifestyleApplication", "operatingSystem": "Web, Android", "inLanguage": "ar", "description": "رفيقك من أذان الفجر إلى أذكار النوم", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "installUrl": "https://play.google.com/store/apps/details?id=com.Athkar.Almuslim"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "أذكار المسلم", "alternateName": "Athkar Al-Muslim", "url": "https://athkar-almuslim.org/", "inLanguage": "ar"}</script><script src="/gc.js" defer></script><link rel="stylesheet" href="glass.css"><link rel="preload" as="script" href="app.js">
 <style>.zksrc{display:block;margin-top:10px;font-size:.72rem;color:var(--muted);text-align:center}.zksrc a{color:inherit}</style>
 <style>
 .adweb{margin:0;padding:0 16px 14px;font-size:.8rem;line-height:1.6;color:var(--muted)}.adweb a{color:var(--acc);font-weight:600;white-space:nowrap}
@@ -1127,6 +1139,11 @@ body.lite .qlit .qw.n{text-shadow:none}
     <button class="x" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <div class="ah"><span class="bmark" aria-hidden="true"></span><div><span class="eb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg><span></span></span><h2 id="apT"></h2></div></div>
     <p></p><a class="btn plbtn" href="https://play.google.com/store/apps/details?id=com.Athkar.Almuslim&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dhome_card" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.6 3.3 13.7 12l-9.1 8.7c-.4-.2-.6-.6-.6-1.1V4.4c0-.5.2-.9.6-1.1Zm10.2 9.8 2.3 2.2-10.6 6.1 8.3-8.3Zm0-2.2L6.5 2.6l10.6 6.1-2.3 2.2Zm3.6-1.5 2.4 1.4c.8.5.8 1.6 0 2.1l-2.4 1.4-2.5-2.4 2.5-2.5Z" fill="currentColor"/></svg><span></span></a>
+   </section>
+   <section class="card apc ios" id="iosCard" hidden aria-labelledby="iosT">
+    <button class="x" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="ah"><img src="apple-touch-icon.png" alt="" width="52" height="52" loading="lazy"><div><h2 id="iosT"></h2></div></div>
+    <p></p><button class="btn" id="iosGo" aria-expanded="false" aria-controls="iosSteps"></button><ol id="iosSteps" hidden></ol>
    </section>
    <section class="card zdcard" id="zdCard"></section>
   </div>
@@ -1317,6 +1334,7 @@ body.lite .qlit .qw.n{text-shadow:none}
     <p class="priv"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3Z"/><path d="M9 12l2 2 4-4"/></svg><span data-t="sPrivacy"></span></p>
     <details><summary data-t="sources"></summary><p data-t="qSrc"></p></details>
     <a class="plink" href="#privacy" data-t="privacyT"></a>
+    <button class="rplink" id="setRp" data-t="rpT"></button>
     <small class="ver" id="verLbl"></small>
    </div>
    <p class="note" id="draftNote"></p>
@@ -1338,6 +1356,7 @@ body.lite .qlit .qw.n{text-shadow:none}
  <!-- AUDIO LIBRARY -->
  <section class="view" id="listen" hidden>
   <div class="lhead"><button class="sq" id="lsBack"></button><div><h1 class="h1" data-t="audioLib"></h1><p class="sub" id="lsSub"></p></div></div>
+  <button class="card libc dlcard" id="dlCard" hidden><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 19.5h14"/></svg><div><b></b><small></small></div></button>
   <div class="rcgrid" id="rcGrid" role="group"></div>
   <div class="lsbar card"><span id="lsNow"></span><button class="btn" id="lsAll"></button></div>
   <label class="search"><span class="sr" data-t="surahSearch"></span><input id="lsq" type="search" autocomplete="off" maxlength="40" data-ph="surahSearch"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></label>
@@ -1373,6 +1392,7 @@ body.lite .qlit .qw.n{text-shadow:none}
     <p class="mean" id="meanText" hidden></p>
     <div class="fadl" id="fadl" hidden></div>
     <small class="audsrc" id="audSrc" hidden></small>
+    <button class="rplink" id="dkRp"></button>
    </div>
    <div class="toggles" id="toggles"></div>
    <div class="counter" id="counter" role="button" tabindex="0">
@@ -1394,7 +1414,7 @@ body.lite .qlit .qw.n{text-shadow:none}
   <button class="sq" id="plPrev"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h2v14H6zM9.5 12 19 18V6z"/></svg></button><button class="sq" id="plNext"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 5h2v14h-2zM14.5 12 5 6v12z"/></svg></button>
   <button class="sq" id="plRep" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12"/><path d="M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/></svg></button>
   <button class="sq" id="plClose"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
- <div class="prow2"><button class="prec" id="plRec" aria-haspopup="dialog"><span class="prm" id="plRecM" aria-hidden="true"></span><span class="prn" id="plRecN"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><span id="plCur">--:--</span><input type="range" id="plSeek" min="0" max="1000" value="0" dir="ltr"><span id="plDur">--:--</span></div>
+ <div class="prow2"><button class="prec" id="plRec" aria-haspopup="dialog"><span class="prm" id="plRecM" aria-hidden="true"></span><span class="prn" id="plRecN"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><span id="plCur">--:--</span><input type="range" id="plSeek" min="0" max="1000" value="0" dir="ltr"><span id="plDur">--:--</span><button class="plmore" id="plMore" aria-haspopup="dialog"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 14.2A8 8 0 0 1 9.8 4.5a8 8 0 1 0 9.7 9.7Z"/></svg></button></div>
 </div>
 
 <nav class="nav" id="nav" aria-label="main"><div class="in">
@@ -1425,6 +1445,7 @@ body.lite .qlit .qw.n{text-shadow:none}
 <div class="sheet" id="ayahSheet" hidden><div class="panel" role="dialog" aria-modal="true" aria-labelledby="ayH">
  <div class="ayhead"><h2 id="ayH"></h2><button class="sq" id="ayClose"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div id="ayBody"></div>
  <div class="acts2"><button id="ayFrom"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg><span></span></button><button id="ayBm" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8Z"/></svg><span></span></button><button id="ayLast"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M7 3.5h10v17l-5-3.5-5 3.5Z"/></svg><span></span></button><button id="ayCopy"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg><span></span></button><button id="ayShare"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M8 8l4-4 4 4M5 13v6a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6"/></svg><span></span></button></div>
+ <button class="rplink" id="ayRp"></button>
 </div></div>
 <div class="sheet" id="shSheet" hidden><div class="panel shp" role="dialog" aria-modal="true" aria-labelledby="shH">
  <div class="ayhead"><div class="shhd"><h2 id="shH"></h2><small id="shSub"></small></div><button class="sq" id="shClose"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
@@ -1477,6 +1498,20 @@ body.lite .qlit .qw.n{text-shadow:none}
  <h2 id="recH"></h2><p class="note" id="recNote"></p>
  <label class="search"><span class="sr" id="recQL"></span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="recQ" type="search" autocomplete="off" maxlength="40"></label>
  <div class="rcl" id="recList" role="radiogroup" aria-labelledby="recH"></div><div class="sfoot"><button class="btn ghost" id="recDone"></button></div>
+</div></div>
+<div class="sheet" id="plSheet" hidden><div class="panel" role="dialog" aria-modal="true" aria-labelledby="plOptH">
+ <h2 id="plOptH"></h2><div id="plDl"></div><h3 class="slh" id="slH"></h3><div class="chips slo" id="slOpts" role="group" aria-labelledby="slH"></div><p class="note" id="slNote" aria-live="polite"></p>
+ <div class="sfoot"><button class="btn ghost" id="plOptX"></button></div>
+</div></div>
+<div class="sheet" id="dlSheet" hidden><div class="panel" role="dialog" aria-modal="true" aria-labelledby="dlH">
+ <h2 id="dlH"></h2><p class="note" id="dlSum"></p><div class="qlist" id="dlList"></div><p class="note" id="dlNote"></p>
+ <div class="sfoot"><button class="btn warn" id="dlAll"></button><button class="btn ghost" id="dlClose"></button></div>
+</div></div>
+<div class="sheet" id="rpSheet" hidden><div class="panel" role="dialog" aria-modal="true" aria-labelledby="rpH">
+ <div class="ayhead"><h2 id="rpH"></h2><button class="sq" id="rpX"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+ <p class="note" id="rpS"></p><p class="rpref" id="rpRef" lang="ar" dir="rtl"></p>
+ <label class="rpw"><span id="rpWL"></span><textarea id="rpW" rows="3" maxlength="1500" dir="auto"></textarea></label>
+ <div class="sfoot"><button class="btn" id="rpMail"></button><button class="btn ghost" id="rpCopy"></button></div><p class="rpto" id="rpTo" dir="ltr"></p>
 </div></div>
 <div class="sheet" id="voiceSheet" hidden><div class="panel" role="dialog" aria-modal="true" aria-labelledby="voiceH">
  <h2 id="voiceH"></h2><div class="vlist" id="voiceList"></div><div class="sfoot"><button class="btn" id="voiceDone"></button></div>
