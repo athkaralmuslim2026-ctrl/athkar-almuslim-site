@@ -144,3 +144,6 @@ body.lite .card:not(.pnext):not(.band):not(.apc),body.lite .libc,body.lite .tile
 .fd,.evitem.hassh{position:relative}.fd figcaption,.evitem.hassh{padding-inline-end:48px}
 .fdsh{position:absolute;inset-inline-end:-4px;bottom:-8px;width:44px;height:44px;display:grid;place-items:center;border:0;background:none;color:var(--acc);border-radius:50%;cursor:pointer}
 .evitem.hassh .fdsh{bottom:auto;top:50%;transform:translateY(-50%)}.fdsh .ico{width:20px;height:20px}
+.pccard{width:100%;text-align:start;font:inherit;color:inherit;cursor:pointer}.pccard .pctx{flex:1;min-width:0;display:flex;flex-direction:column}.pccard .chev{width:18px;height:18px;flex:none;color:var(--muted)}
+#pcSheet .sec{margin:4px 0 0}
+:root[dir="ltr"] .pccard .chev{transform:scaleX(-1)}

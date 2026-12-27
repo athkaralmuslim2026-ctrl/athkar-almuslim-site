@@ -1249,6 +1249,7 @@ body.lite .qlit .qw.n{text-shadow:none}
     </div>
    </div>
   </div>
+  <button class="card adhan pccard" id="pcCard" type="button" hidden><span class="ahead"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4M12 12.5v5M9.5 15h5"/></svg><span class="pctx"><b data-t="pcT"></b><small data-t="pcS"></small></span><svg class="ico chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></button>
   <div class="card adhan" id="natRemCard" hidden>
    <div class="ahead"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="8.5"/></svg><div><b id="natRemH"></b><small id="natRemS"></small></div></div>
    <button class="rmrec" id="natRemRec" hidden><span class="rmspark" aria-hidden="true">✦</span><span><b></b><small></small></span></button>
@@ -1510,6 +1511,10 @@ body.lite .qlit .qw.n{text-shadow:none}
 <div class="sheet" id="dlSheet" hidden><div class="panel" role="dialog" aria-modal="true" aria-labelledby="dlH">
  <h2 id="dlH"></h2><p class="note" id="dlSum"></p><div class="qlist" id="dlList"></div><p class="note" id="dlNote"></p>
  <div class="sfoot"><button class="btn warn" id="dlAll"></button><button class="btn ghost" id="dlClose"></button></div>
+</div></div>
+<div class="sheet" id="pcSheet" hidden><div class="panel" role="dialog" aria-modal="true" aria-labelledby="pcH">
+ <h2 id="pcH"></h2><p class="sec" id="pcL1"></p><div class="seg" id="pcDays" role="group" style="--n:3"></div><p class="sec" id="pcL2"></p><div class="seg" id="pcWhen" role="group" style="--n:2"></div><p class="note" id="pcStep"></p><p class="note" id="pcNote"></p>
+ <div class="sfoot"><button class="btn" id="pcGo"></button><button class="btn ghost" id="pcClose"></button></div>
 </div></div>
 <div class="sheet" id="rpSheet" hidden><div class="panel" role="dialog" aria-modal="true" aria-labelledby="rpH">
  <div class="ayhead"><h2 id="rpH"></h2><button class="sq" id="rpX"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
