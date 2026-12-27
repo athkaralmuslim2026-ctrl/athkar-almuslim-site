@@ -140,3 +140,7 @@ body.lite .card:not(.pnext):not(.band):not(.apc),body.lite .libc,body.lite .tile
 /* days not done yet are empty rings */
 .stwk .std:not(.on):not(.fz) i{background:transparent}.stwk .std:not(.on):not(.fz):not(.td) i{border-color:var(--bead-empty)}
 .track{background:color-mix(in srgb,var(--ink) 15%,transparent)!important}
+/* share button beside each hadith */
+.fd,.evitem.hassh{position:relative}.fd figcaption,.evitem.hassh{padding-inline-end:48px}
+.fdsh{position:absolute;inset-inline-end:-4px;bottom:-8px;width:44px;height:44px;display:grid;place-items:center;border:0;background:none;color:var(--acc);border-radius:50%;cursor:pointer}
+.evitem.hassh .fdsh{bottom:auto;top:50%;transform:translateY(-50%)}.fdsh .ico{width:20px;height:20px}
