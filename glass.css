@@ -14,13 +14,13 @@
 .srow small,.zkrow small,.zknote,.ahead small{color:var(--muted)!important;opacity:1!important}
 
 /* ---------- 2. Liquid glass ---------- */
-:root{--sky1:#0E3B34;--sky2:#1F6B5E;--lg-glow-a:rgba(31,107,94,.30);--lg-glow-b:rgba(200,163,101,.34);
-  --lg-card:rgba(255,253,248,.66);--lg-edge:rgba(255,255,255,.92);--lg-line:rgba(255,255,255,.72);--lg-shadow:0 22px 44px -26px rgba(14,59,52,.42);
+:root{--sky1:#DDE9E1;--sky2:#E9EDE2;--onsky:#0E3B34;--onsky2:#4E5B57;--onsky-b:#FFFEFB;--onsky-l:#E5DBC7;--onsky-i:#14211F;--onsky-s:none;--lg-glow-a:rgba(31,107,94,.30);--lg-glow-b:rgba(200,163,101,.34);
+  --lg-card:#FFFEFB;--lg-edge:rgba(255,255,255,.92);--lg-line:#E5DBC7;--lg-shadow:0 10px 24px -18px rgba(14,59,52,.35);
   --lg-ink2:color-mix(in srgb,var(--ink) 80%,transparent)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sky1:#080D22;--sky2:#1A2858;--lg-glow-a:rgba(84,108,205,.30);--lg-glow-b:rgba(216,185,122,.14);
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sky1:#080D22;--sky2:#1A2858;--onsky:#FFFDF8;--onsky2:rgba(255,253,248,.9);--onsky-b:rgba(255,255,255,.16);--onsky-l:rgba(255,255,255,.35);--onsky-i:#FFFDF8;--onsky-s:0 1px 12px rgba(0,0,0,.25);--lg-glow-a:rgba(84,108,205,.30);--lg-glow-b:rgba(216,185,122,.14);
   --lg-card:rgba(255,255,255,.115);--lg-edge:rgba(255,255,255,.22);--lg-line:rgba(255,255,255,.15);--lg-shadow:0 22px 44px -22px rgba(0,0,0,.8);
   --lg-ink2:color-mix(in srgb,var(--ink) 86%,transparent)}}
-:root[data-theme="dark"]{--sky1:#080D22;--sky2:#1A2858;--lg-glow-a:rgba(84,108,205,.30);--lg-glow-b:rgba(216,185,122,.14);
+:root[data-theme="dark"]{--sky1:#080D22;--sky2:#1A2858;--onsky:#FFFDF8;--onsky2:rgba(255,253,248,.9);--onsky-b:rgba(255,255,255,.16);--onsky-l:rgba(255,255,255,.35);--onsky-i:#FFFDF8;--onsky-s:0 1px 12px rgba(0,0,0,.25);--lg-glow-a:rgba(84,108,205,.30);--lg-glow-b:rgba(216,185,122,.14);
   --lg-card:rgba(255,255,255,.115);--lg-edge:rgba(255,255,255,.22);--lg-line:rgba(255,255,255,.15);--lg-shadow:0 22px 44px -22px rgba(0,0,0,.8);
   --lg-ink2:color-mix(in srgb,var(--ink) 86%,transparent)}
 
@@ -29,8 +29,9 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   background:linear-gradient(180deg,var(--sky1) 0,var(--sky2) 118px,color-mix(in srgb,var(--sky2) 22%,var(--bg)) 210px,var(--bg) 290px)}
 
 /* text that sits on the sky: page titles and the line under them */
-.view>.h1,.view>.note:first-of-type,.calbar .h1,.full>.h1,.full .h1,#libSub,.view>div>.h1{color:#FFFDF8!important;text-shadow:0 1px 12px rgba(0,0,0,.25)}
-.calbar .sq,.view>div:not(.qbar)>.sq{background:rgba(255,255,255,.16)!important;border-color:rgba(255,255,255,.35)!important;color:#FFFDF8!important}
+.view>.h1,.view>.note:first-of-type,.calbar .h1,.full>.h1,.full .h1,#libSub,.view>div>.h1{color:var(--onsky)!important;text-shadow:var(--onsky-s)}
+#libSub,.view>.note:first-of-type{color:var(--onsky2)!important}
+.calbar .sq,.view>div:not(.qbar)>.sq{background:var(--onsky-b)!important;border-color:var(--onsky-l)!important;color:var(--onsky-i)!important}
 /* section titles: on a glass pill, so they read on the sky or on cream */
 .sec>span:first-child:not(:empty){color:var(--ink);font-size:1.06rem;font-weight:700}
 .sec>span:first-child:not(:empty)::before{display:none!important}
@@ -75,12 +76,11 @@ body.lite .card:not(.pnext):not(.band):not(.apc),body.lite .libc,body.lite .tile
 /* surah bar: readable buttons on the light bar, rounded like the rest */
 .qbar{border-radius:16px;padding:8px 10px!important;box-shadow:0 6px 20px -12px rgba(0,0,0,.45)}
 .qbar .ttl{text-shadow:none!important}
-/* adhkar counter: its title sits on the dark green sky in both themes */
-.rbar .ttl{color:#FFFDF8!important}.rbar .tt span{color:rgba(255,253,248,.88)!important}
+.rbar .ttl{color:var(--onsky)!important}.rbar .tt span{color:var(--onsky2)!important}
 /* titles that sit directly on the green sky */
-.lhead .h1{color:#FFFDF8!important;text-shadow:0 1px 12px rgba(0,0,0,.25)}.lhead .sub{color:rgba(255,253,248,.88)!important}
+.lhead .h1{color:var(--onsky)!important;text-shadow:var(--onsky-s)}.lhead .sub{color:var(--onsky2)!important}
 .seo-links a{color:var(--acc)}
-.calmt b{color:#FFFDF8!important}.calmt small{color:rgba(255,253,248,.92)!important}
+.calmt b{color:var(--onsky)!important}.calmt small{color:var(--onsky2)!important}
 .calgrid{background:var(--surface);border-radius:24px;padding:12px 10px;box-shadow:0 10px 30px -18px rgba(0,0,0,.5)}
 #tgt button:not([aria-pressed="true"]){color:var(--ink)!important}
 .band .pchip:not(.now):not(.on),.band #langBtn,.band .bb{background-color:rgba(20,10,0,.3)!important}
@@ -96,7 +96,7 @@ body.lite .card:not(.pnext):not(.band):not(.apc),body.lite .libc,body.lite .tile
 :root[lang="ur"] .now .t,:root[lang="fa"] .now .t,:root[lang="hi"] .now .t,:root[lang="bn"] .now .t{font-family:inherit}
 .prow{padding-inline:18px 8px!important}
 @media (max-width:1023px){#zkBack{display:grid!important}}
-@media (min-width:1024px){.calside .sec{color:#FFFDF8}#lsList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+@media (min-width:1024px){.calside .sec{color:var(--onsky)}#lsList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 .qdial .n{fill:var(--ink);font-size:14px;paint-order:stroke;stroke:var(--bg);stroke-width:4px}
 .qtxt b{font-family:inherit}
 /* one-time adhkar: a clear button instead of the bead string, and more room for the text */
@@ -130,3 +130,13 @@ body.lite .card:not(.pnext):not(.band):not(.apc),body.lite .libc,body.lite .tile
 }
 @media (max-width:380px){.band .brand{font-size:.95rem;overflow-wrap:anywhere}#home .tile b{font-size:.85rem}.ctl{font-size:.8rem}}
 :root[lang="ur"] .pchip b,:root[lang="hi"] .pchip b,:root[lang="bn"] .pchip b{white-space:normal;line-height:1.25;text-align:center}
+
+/* ---------- Light mode (v3.51): pale sky on inner screens, the prayer-time colour behind home, one emerald for buttons ---------- */
+@media (prefers-color-scheme:light){
+:root:not([data-theme="dark"]) body[data-view="home"]::before{background:linear-gradient(180deg,var(--bandc,#1F6B5E) 0,var(--bandc,#1F6B5E) 40px,color-mix(in srgb,var(--bandc,#1F6B5E) 24%,var(--bg)) 250px,var(--bg) 380px)}
+:root:not([data-theme="dark"]) .btn:not(.ghost){background:var(--btn)!important;box-shadow:0 10px 20px -12px var(--btn)!important}}
+:root[data-theme="light"] body[data-view="home"]::before{background:linear-gradient(180deg,var(--bandc,#1F6B5E) 0,var(--bandc,#1F6B5E) 40px,color-mix(in srgb,var(--bandc,#1F6B5E) 24%,var(--bg)) 250px,var(--bg) 380px)}
+:root[data-theme="light"] .btn:not(.ghost){background:var(--btn)!important;box-shadow:0 10px 20px -12px var(--btn)!important}
+/* days not done yet are empty rings */
+.stwk .std:not(.on):not(.fz) i{background:transparent}.stwk .std:not(.on):not(.fz):not(.td) i{border-color:var(--bead-empty)}
+.track{background:color-mix(in srgb,var(--ink) 15%,transparent)!important}
