@@ -1093,11 +1093,11 @@ html[lang=ar] .asmmean{font-weight:600;font-size:1.06rem;color:var(--muted)}
 .acts2.n6{grid-template-columns:repeat(6,minmax(0,1fr))}@media(max-width:430px){.acts2.n6{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .vdedit{width:100%;margin-top:10px}.vdfin #shRangeW,.vdfin .shside,.vdfin #shMode{display:none}.vdfin .shgrid{display:block}.vdfin .shprev video,.vdfin .shprev canvas{max-height:min(62vh,calc(100dvh - 420px))!important}
 .vdbox select{flex:1;max-width:none}
-.qlit .qw{opacity:.5;transition:opacity .5s ease,color .7s ease,text-shadow .7s ease}.qlit .qw.d{opacity:1}
-.qlit .qw.n{color:var(--gold);text-shadow:0 0 .55em color-mix(in srgb,var(--gold) 45%,transparent);transition-duration:.25s}
+.qlit .qw{opacity:.5;transition:opacity .12s linear,color .45s ease,text-shadow .45s ease}.qlit .qw.d{opacity:1}
+.qlit .qw.n{color:var(--gold);text-shadow:0 0 .55em color-mix(in srgb,var(--gold) 45%,transparent);transition-duration:.08s}
 .qno{position:relative}.qno.qbloom::before,.qno.qbloom::after{content:"";position:absolute;inset:0;border:2px solid var(--gold);border-radius:3px;pointer-events:none;animation:qbl 1.2s cubic-bezier(.2,.7,.3,1) both}.qno.qbloom::after{--r:45deg}
 @keyframes qbl{from{transform:rotate(var(--r,0deg)) scale(.5);opacity:.95}to{transform:rotate(calc(var(--r,0deg) + 60deg)) scale(1.9);opacity:0}}
-#qBody.qfocus .qay,#qBody.qfocus .ayc{transition:opacity .6s ease,background .6s ease,box-shadow .6s ease}
+#qBody.qfocus .qay,#qBody.qfocus .ayc{transition:opacity .2s ease,background .2s ease,box-shadow .2s ease}
 body.lite .qlit .qw.n{text-shadow:none}
 .qay.live.qlit{background:color-mix(in srgb,var(--acc) 9%,transparent);box-shadow:0 0 0 .1em color-mix(in srgb,var(--acc) 9%,transparent);border-radius:.45em}
 .plwave{flex:none;display:none;align-items:center;gap:2px;height:12px;margin-inline-end:2px}.pttl .player.on .plwave,.player.on .pttl .plwave{display:inline-flex}.plwave i{width:3px;height:100%;border-radius:2px;background:var(--gold);transform:scaleY(.3);animation:plw 1.1s ease-in-out infinite}.plwave i:nth-child(2){animation-delay:-.35s}.plwave i:nth-child(3){animation-delay:-.7s}.plwave i:nth-child(4){animation-delay:-.15s}
@@ -1370,6 +1370,7 @@ body.boot>:not(.bootv):not(#errbar){display:none!important}</style><noscript><st
   <label class="search"><span class="sr" data-t="surahSearch"></span><input id="lsq" type="search" autocomplete="off" maxlength="40" data-ph="surahSearch"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></label>
   <div class="qlist" id="lsList"></div>
   <p class="note" data-t="audioSrc"></p>
+  <p class="note" dir="ltr" lang="en"><small>Word timing: <a href="https://github.com/cpfair/quran-align" rel="noopener" target="_blank">quran-align</a> © Collin Fair, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener" target="_blank">CC BY 4.0</a>, adapted</small></p>
  </section>
 
  <!-- QURAN READER -->

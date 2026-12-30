@@ -23,7 +23,7 @@ mk("ps",IC.ps,()=>$("plPrev").click());mk("pa",IC.pa,()=>step(-1));mk("play","",
 mk("rec",IC.rec,()=>recs());mk("list",IC.list,()=>surahs());mk("view",IC.view,()=>{V=V==="p"?"a":"p";store.set("athkar:tvview",V);last="";draw()});mk("rep",IC.rep,()=>{$("plRep").click();draw()});mk("sl",IC.moon,()=>{slSet(SL[(SL.findIndex(v=>String(v)===String(slV))+1)%SL.length]);draw()});
 const bare=x=>x.replace(/[^\u0621-\u064A\u0671]/g,"").length;
 function fit(){const p=Q("tvT"),m=Q("tvM");if(V==="p"){p.style.fontSize="";return}let f=R.classList.contains("calm")?92:76;p.style.fontSize=f+"px";m.scrollTop=0;while(m.scrollHeight>m.clientHeight+2&&f>44){f-=3;p.style.fontSize=f+"px"}}
-/* words light up with the voice; the pace inside a verse follows word length */
+/* words light up with the voice (word times of app.js; word length until they load) */
 function words(e,x){e.textContent="";wds=[];wdE=e;let u=0;x.split(/\s+/).forEach((k,i)=>{i&&e.append(" ");const q=el("span","tvw",k);e.append(q);u+=bare(k);wds.push([q,u])});wds.forEach(o=>o[1]/=u||1)}
 function page(s,a){const p=Q("tvT"),n=pageOf(s,a),id="p"+n+":"+s;if(p.dataset.p!==id){p.dataset.p=id;p.textContent="";pageRange(n).filter(x=>x[0]===s).forEach(([,k])=>{const e=el("span","tvay");e.dataset.n=k;e.textContent=Txt[s-1][k-1];p.append(e,el("i","tvno",N(k))," ")})}
  p.querySelectorAll(".tvay.tvlive").forEach(e=>{e.classList.remove("tvlive");e.textContent=Txt[s-1][e.dataset.n-1]});const e=p.querySelector('[data-n="'+a+'"]');if(e){e.classList.add("tvlive");words(e,Txt[s-1][a-1])}}
@@ -39,7 +39,7 @@ function draw(){if(R.hidden||PL.s==null)return;const n=SURA[PL.s-1][2],sync=hasS
   if(!Txt)qget("ar.json").then(j=>{Txt=j;last="";draw()}).catch(()=>{});const f=trFile();if(f&&!Tr)qget(f).then(j=>{Tr=j;last="";draw()}).catch(()=>{});put()}}
 function tick(){if(R.hidden)return;const T=TIM[timKey()],x=T&&curA>0&&T.find(o=>o.a===curA),d=qEl.duration;Q("tvL").style.width=(isFinite(d)&&d?qEl.currentTime/d*100:0)+"%";
  /* a verse longer than the screen moves up with the recitation */
- const m=Q("tvM"),over=m.scrollHeight-m.clientHeight;if(x&&wdE){const f=Math.max(0,Math.min(1,(qEl.currentTime-x.st)/Math.max(.3,x.en-x.st-.25)));let k=0;while(k<wds.length-1&&wds[k][1]<=f)k++;wds.forEach((o,i)=>o[0].className=i===k?"tvw tvwn":"tvw");
+ const m=Q("tvM"),over=m.scrollHeight-m.clientHeight;if(x&&wdE){const f=Math.max(0,Math.min(1,(qEl.currentTime-x.st)/Math.max(.3,x.en-x.st-.25)));let k=0;const wt=wtOf(PL.r,PL.s,x.a,x);if(wt&&wt.t.length===wds.length+1)k=wtAt(wt.t,qEl.currentTime);else while(k<wds.length-1&&wds[k][1]<=f)k++;const nw="tvw tvwn";wds[k]&&wds[k][0].className!==nw&&wds.forEach((o,i)=>o[0].className=i===k?nw:"tvw");
   if(over>4&&wds[k]){const b=wds[k][0].getBoundingClientRect(),c=m.getBoundingClientRect(),to=Math.max(0,Math.min(over,m.scrollTop+b.top+b.height/2-c.top-c.height*.45));Math.abs(to-m.scrollTop)>b.height*.6&&m.scrollTo({top:to,behavior:"smooth"})}}
  if(Date.now()>calm&&!qEl.paused&&Q("tvG").hidden)R.classList.contains("calm")||(R.classList.add("calm"),setTimeout(fit,560))}
 function wake(){calm=Date.now()+8000;const c=R.classList.contains("calm");R.classList.remove("calm");c&&setTimeout(fit,560);return c}
@@ -75,7 +75,7 @@ function again(){const k=store.get(KEEP,null);if(!k||!okS(k.s)||!RECITERS.some(r
 {const g=togglePlay;togglePlay=function(){if(hold){want=1;return}return g.apply(this,arguments)}}
 /* a TV reads best on a dark background: "automatic" means night blue here; light stays available in Settings */
 {const f=applyTheme;applyTheme=function(){const v=f.apply(this,arguments);S.theme==="light"||S.theme==="dark"||document.documentElement.setAttribute("data-theme","dark");drawThemeControls();return v};applyTheme();NAT&&store.set("athkar:tv",1)}
-setInterval(tick,250);setInterval(draw,15e3);
+setInterval(tick,70);setInterval(draw,15e3);
 /* reading page and long adhkar: up and down scroll the text first, then move between the buttons */
 {const c=tvCands;tvCands=function(){return c().filter(e=>!e.matches("#qBody [data-a],#qBody [data-k]"))};const m=tvMove;tvMove=function(k){const v=k==="ArrowDown"||k==="ArrowUp";const D=$("dtext"),X=D&&tvVis(D)&&!document.querySelector(".sheet:not([hidden])")&&!(document.activeElement&&document.activeElement.closest(".nav"))?D.scrollHeight-D.clientHeight:0;if(v&&X>8&&(k==="ArrowDown"?D.scrollTop<X-4:D.scrollTop>4)){D.scrollBy({top:(k==="ArrowDown"?1:-1)*D.clientHeight*.7,behavior:"smooth"});return true}if(v&&cur&&QR.test(cur)&&!document.querySelector(".sheet:not([hidden])")&&!(document.activeElement&&document.activeElement.closest(".nav"))){const y=scrollY,d=k==="ArrowDown"?1:-1;if(d>0?y+innerHeight<document.documentElement.scrollHeight-4:y>4){scrollBy({top:d*innerHeight*.55,behavior:"smooth"});return true}}return m(k)}}
 setTimeout(again,300);
