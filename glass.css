@@ -168,3 +168,4 @@ html.scrolled::after{opacity:1}
  .gh{height:auto}
 }
 @media (max-width:300px){.qcard{flex-wrap:wrap}.qcard .qtxt{flex:1 1 100%}.h1{font-size:1.4rem}.gh small{white-space:normal}}
+.qfn{margin:4px 0 10px}.qfn summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--gold-ink,var(--gold));font-weight:600}.qfn p{white-space:pre-line;font-size:.92em}
