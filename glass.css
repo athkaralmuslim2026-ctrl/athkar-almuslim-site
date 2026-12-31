@@ -161,3 +161,10 @@ html::after{content:"";position:fixed;inset:0 0 auto;height:var(--safe-area-inse
 html.scrolled::after{opacity:1}
 :root[data-theme="light"]:has(body[data-view="home"])::after{background:var(--bandc,#1F6B5E)}
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]):has(body[data-view="home"])::after{background:var(--bandc,#1F6B5E)}}
+/* very narrow windows (small phones, split screen): long titles wrap instead of pushing the page sideways */
+@media (max-width:340px){
+ .lhead>div,.calbar>.h1,.full>.h1{min-width:0;overflow-wrap:anywhere;hyphens:auto}
+ .full:has(>#pCity),.gh{flex-wrap:wrap}
+ .gh{height:auto}
+}
+@media (max-width:300px){.qcard{flex-wrap:wrap}.qcard .qtxt{flex:1 1 100%}.h1{font-size:1.4rem}.gh small{white-space:normal}}
