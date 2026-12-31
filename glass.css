@@ -169,3 +169,10 @@ html.scrolled::after{opacity:1}
 }
 @media (max-width:300px){.qcard{flex-wrap:wrap}.qcard .qtxt{flex:1 1 100%}.h1{font-size:1.4rem}.gh small{white-space:normal}}
 .qfn{margin:4px 0 10px}.qfn summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--gold-ink,var(--gold));font-weight:600}.qfn p{white-space:pre-line;font-size:.92em}
+/* v3.64: full adhkar recording */
+.azb{padding:8px 10px 8px 12px;flex:none;border-radius:18px}.azr{display:flex;align-items:center;gap:10px}.azp{width:44px;height:44px;border-radius:50%;border:0;background:var(--acc);color:#fff;display:grid;place-items:center;flex:none;cursor:pointer}.azp .ico{width:20px;height:20px}
+.azi{flex:1;min-width:0;display:flex;flex-direction:column}.azi b{font-size:1rem;line-height:1.35}.azi small{color:var(--lg-ink2,var(--muted));font-size:.8rem;line-height:1.4}
+.azs{display:flex;align-items:center;gap:10px;margin-top:4px;font-size:.86rem;font-variant-numeric:tabular-nums}.azs[hidden]{display:none}.azs input{flex:1;min-width:0;accent-color:var(--acc);height:28px}
+.azb .plmore{height:44px;width:38px;margin-inline:-4px -6px}.azb .plmore.sure{color:var(--danger,#B3261E)}
+.vsrc{display:block;font-size:.84rem;font-weight:400;color:var(--muted);margin-top:2px;line-height:1.4}#voiceList .vrow{padding-block:4px}#voiceList .vpick>span{line-height:1.4}
+@media (min-width:1200px){#reader.hasaz{grid-template-rows:auto auto auto minmax(0,1fr) auto auto}}

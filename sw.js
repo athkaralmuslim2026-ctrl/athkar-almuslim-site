@@ -4,7 +4,7 @@
    Quran data + fonts: cache first, in a separate cache that survives site updates (bump DATA only when those files change),
    so returning visitors don't download the Quran text and fonts again after each release.
    Only successful, same-origin, basic responses are cached. */
-const CACHE='athkar-v3.63';
+const CACHE='athkar-v3.64';
 const DATA='athkar-data-1';
 const AUDIO='athkar-audio-1'; /* surahs people downloaded: never removed by an update */
 const CORE=['./','index.html','app.js','err.js','fonts.css','glass.css','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
@@ -24,7 +24,7 @@ self.addEventListener('fetch',e=>{
   if(e.request.method!=='GET')return;
   const u=new URL(e.request.url);
   if(u.origin!==location.origin)return;
-  if(e.request.headers.has('range')||/\/adhan\//.test(u.pathname))return; /* audio streams: let the browser handle range requests */
+  if(e.request.headers.has('range')||/\/(adhan|audio)\//.test(u.pathname))return; /* audio streams: let the browser handle range requests */
   if(/\/(quran|fonts)\//.test(u.pathname)){
     e.respondWith(caches.open(DATA).then(c=>c.match(e.request).then(r=>r||fetch(e.request).then(n=>{if(good(n))c.put(e.request,n.clone());return n}))));return}
   if(u.pathname===ROOT||SHELL.includes(u.pathname)||/\/l10n\/[\w-]+\.json$/.test(u.pathname)){
